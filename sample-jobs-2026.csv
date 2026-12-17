@@ -1,0 +1,622 @@
+date,customer,customer_type,service,status,quote_amount,revenue,labor_hours,materials_cost,paid
+2026-01-01,Lake St #135 (res.),Residential,Snow removal,Won,200.00,200.00,3.9,10.76,Yes
+2026-01-06,Dogwood Property Group,Commercial,Snow removal,Lost,480.00,0.00,0,0.00,
+2026-01-06,Dogwood Property Group,Commercial,Snow removal,Won,780.00,780.00,2.3,39.67,No
+2026-01-06,Spring St #143 (res.),Residential,Snow removal,Won,150.00,150.00,2.8,6.79,Yes
+2026-01-07,Birch Property Group,Commercial,Snow removal,Won,350.00,350.00,1.6,15.06,Yes
+2026-01-07,Riverside Dental,Commercial,Snow removal,Won,700.00,700.00,4.7,39.20,Yes
+2026-01-10,Fir Property Group,Commercial,Snow removal,Won,620.00,620.00,6.3,26.26,Yes
+2026-01-11,Riverside Dental,Commercial,Snow removal,Lost,680.00,0.00,0,0.00,
+2026-01-12,Alder Property Group,Commercial,Snow removal,Won,660.00,660.00,2.5,34.39,Yes
+2026-01-12,Birch Property Group,Commercial,Snow removal,Lost,700.00,0.00,0,0.00,
+2026-01-12,Birch Property Group,Commercial,Snow removal,Won,720.00,720.00,2.3,32.43,Yes
+2026-01-13,Hazel Property Group,Commercial,Snow removal,Won,160.00,160.00,4.2,9.23,Yes
+2026-01-15,Elm Property Group,Commercial,Snow removal,Won,170.00,170.00,3.2,7.70,Yes
+2026-01-15,Hazel Property Group,Commercial,Snow removal,Won,360.00,360.00,2.5,20.01,Yes
+2026-01-15,Riverside Dental,Commercial,Snow removal,Won,190.00,190.00,5.3,8.09,Yes
+2026-01-17,Northgate Plaza,Commercial,Snow removal,Won,580.00,580.00,5.9,32.25,Yes
+2026-01-17,Orchard St #142 (res.),Residential,Snow removal,Won,400.00,400.00,1.8,18.93,Yes
+2026-01-19,Summit Office Park,Commercial,Snow removal,Won,330.00,330.00,4.5,17.03,Yes
+2026-01-21,Northgate Plaza,Commercial,Snow removal,Won,680.00,680.00,3.5,36.29,No
+2026-01-25,Main St #160 (res.),Residential,Snow removal,Won,250.00,250.00,3.0,13.82,Yes
+2026-01-26,Fir Property Group,Commercial,Snow removal,Won,780.00,780.00,2.7,34.74,Yes
+2026-01-26,Gum Property Group,Commercial,Snow removal,Won,390.00,390.00,4.6,16.09,Yes
+2026-01-27,Church St #118 (res.),Residential,Snow removal,Won,240.00,240.00,1.2,12.97,Yes
+2026-01-28,Grace Community Church,Commercial,Snow removal,Won,400.00,400.00,5.8,23.66,Yes
+2026-01-28,Park St #116 (res.),Residential,Snow removal,Won,380.00,380.00,1.7,19.13,Yes
+2026-02-01,Lakeview HOA,Commercial,Snow removal,Won,290.00,290.00,2.7,13.13,Yes
+2026-02-02,Church St #118 (res.),Residential,Snow removal,Won,80.00,80.00,2.4,3.24,Yes
+2026-02-02,Spring St #134 (res.),Residential,Snow removal,Won,270.00,270.00,3.3,15.57,Yes
+2026-02-03,Park St #103 (res.),Residential,Snow removal,Won,410.00,410.00,3.3,23.12,Yes
+2026-02-03,Riverside Dental,Commercial,Snow removal,Won,790.00,790.00,2.6,35.98,Yes
+2026-02-04,Lakeview HOA,Commercial,Snow removal,Lost,270.00,0.00,0,0.00,
+2026-02-06,Juniper Property Group,Commercial,Snow removal,Won,390.00,390.00,3.3,16.32,Yes
+2026-02-08,Dogwood Property Group,Commercial,Snow removal,Lost,580.00,0.00,0,0.00,
+2026-02-09,Dogwood Property Group,Commercial,Snow removal,Won,700.00,700.00,2.2,34.19,Yes
+2026-02-11,Hazel Property Group,Commercial,Snow removal,Won,600.00,600.00,4.1,27.55,Yes
+2026-02-11,Ridge St #104 (res.),Residential,Snow removal,Won,370.00,370.00,3.7,16.79,Yes
+2026-02-13,Birch Property Group,Commercial,Snow removal,Won,620.00,620.00,2.2,26.67,Yes
+2026-02-14,Alder Property Group,Commercial,Snow removal,Won,750.00,750.00,3.8,38.75,Yes
+2026-02-14,Juniper Property Group,Commercial,Snow removal,Won,200.00,200.00,4.1,11.49,Yes
+2026-02-15,Mill St #107 (res.),Residential,Snow removal,Won,220.00,220.00,4.0,12.46,Yes
+2026-02-16,Gum Property Group,Commercial,Snow removal,Won,660.00,660.00,5.4,39.23,Yes
+2026-02-17,Cedar Property Group,Commercial,Snow removal,Lost,410.00,0.00,0,0.00,
+2026-02-20,Mill St #152 (res.),Residential,Snow removal,Won,120.00,120.00,2.9,5.09,Yes
+2026-02-22,Cedar Property Group,Commercial,Snow removal,Won,490.00,490.00,1.7,29.11,Yes
+2026-02-22,Church St #125 (res.),Residential,Snow removal,Lost,370.00,0.00,0,0.00,
+2026-02-25,Meadow St #146 (res.),Residential,Snow removal,Won,310.00,310.00,1.8,13.25,Yes
+2026-02-26,Dogwood Property Group,Commercial,Snow removal,Lost,600.00,0.00,0,0.00,
+2026-02-26,Riverside Dental,Commercial,Snow removal,Lost,690.00,0.00,0,0.00,
+2026-02-27,Alder Property Group,Commercial,Snow removal,Won,280.00,280.00,2.8,14.48,Yes
+2026-02-28,Summit Office Park,Commercial,Snow removal,Won,770.00,770.00,4.2,38.73,Yes
+2026-03-01,Church St #148 (res.),Residential,Spring cleanup,Won,600.00,600.00,4.4,63.97,Yes
+2026-03-01,Orchard St #136 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-03-01,Ridge St #133 (res.),Residential,Spring cleanup,Won,460.00,460.00,7.8,54.00,Yes
+2026-03-02,Elm Property Group,Commercial,Snow removal,Won,320.00,320.00,4.4,16.19,Yes
+2026-03-03,Birch Property Group,Commercial,Snow removal,Won,630.00,630.00,5.5,35.86,Yes
+2026-03-03,Summit Office Park,Commercial,Snow removal,Won,520.00,520.00,3.7,23.66,Yes
+2026-03-04,Orchard St #142 (res.),Residential,Spring cleanup,Won,410.00,410.00,10.7,39.25,Yes
+2026-03-06,Church St #112 (res.),Residential,Spring cleanup,Won,310.00,310.00,6.4,34.22,Yes
+2026-03-07,Mill St #150 (res.),Residential,Snow removal,Won,60.00,60.00,1.3,2.88,Yes
+2026-03-09,Elm Property Group,Commercial,Snow removal,Won,360.00,360.00,6.3,16.73,Yes
+2026-03-09,Grace Community Church,Commercial,Snow removal,Won,320.00,320.00,1.7,13.19,Yes
+2026-03-10,Church St #112 (res.),Residential,Snow removal,Won,60.00,60.00,2.4,3.00,Yes
+2026-03-10,Lake St #144 (res.),Residential,Spring cleanup,Won,300.00,300.00,4.1,27.01,Yes
+2026-03-11,Birch Property Group,Commercial,Snow removal,Won,770.00,770.00,1.7,42.19,Yes
+2026-03-12,Meadow St #153 (res.),Residential,Snow removal,Won,310.00,310.00,1.3,14.66,Yes
+2026-03-13,Juniper Property Group,Commercial,Snow removal,Won,140.00,140.00,4.2,6.28,Yes
+2026-03-13,Main St #160 (res.),Residential,Snow removal,Won,140.00,140.00,1.4,7.07,Yes
+2026-03-13,Northgate Plaza,Commercial,Snow removal,Won,790.00,790.00,4.9,32.31,Yes
+2026-03-15,Grace Community Church,Commercial,Snow removal,Lost,760.00,0.00,0,0.00,
+2026-03-15,Juniper Property Group,Commercial,Snow removal,Lost,250.00,0.00,0,0.00,
+2026-03-16,Hazel Property Group,Commercial,Snow removal,Won,380.00,380.00,6.2,20.38,Yes
+2026-03-16,Park St #130 (res.),Residential,Snow removal,Won,90.00,90.00,4.0,5.39,Yes
+2026-03-17,Grace Community Church,Commercial,Snow removal,Won,600.00,600.00,6.0,33.03,Yes
+2026-03-17,Mill St #114 (res.),Residential,Spring cleanup,Won,640.00,640.00,10.7,69.29,Yes
+2026-03-20,Spring St #134 (res.),Residential,Spring cleanup,Lost,530.00,0.00,0,0.00,
+2026-03-21,Meadow St #123 (res.),Residential,Spring cleanup,Lost,640.00,0.00,0,0.00,
+2026-03-22,Lakeview HOA,Commercial,Snow removal,Won,730.00,730.00,3.2,43.58,Yes
+2026-03-22,Mill St #114 (res.),Residential,Snow removal,Won,320.00,320.00,2.5,15.77,Yes
+2026-03-22,Park St #103 (res.),Residential,Snow removal,Won,300.00,300.00,1.2,12.88,Yes
+2026-03-23,Grace Community Church,Commercial,Snow removal,Won,560.00,560.00,1.8,29.54,Yes
+2026-03-24,Cedar Property Group,Commercial,Snow removal,Lost,140.00,0.00,0,0.00,
+2026-03-24,Meadow St #123 (res.),Residential,Snow removal,Won,210.00,210.00,2.0,9.76,Yes
+2026-03-25,Church St #148 (res.),Residential,Snow removal,Won,310.00,310.00,3.5,12.88,Yes
+2026-03-27,Summit Office Park,Commercial,Snow removal,Lost,590.00,0.00,0,0.00,
+2026-04-01,Northgate Plaza,Commercial,Weekly mowing,Won,117.00,117.00,2.2,4.12,Yes
+2026-04-01,Park St #115 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.5,3.46,Yes
+2026-04-01,Park St #116 (res.),Residential,Weekly mowing,Won,86.00,86.00,0.8,2.80,Yes
+2026-04-01,Spring St #139 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.8,3.00,Yes
+2026-04-02,Meadow St #146 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.0,2.95,Yes
+2026-04-02,Mill St #117 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.7,2.12,Yes
+2026-04-03,Alder Property Group,Commercial,Weekly mowing,Won,104.00,104.00,2.7,3.89,Yes
+2026-04-03,Fir Property Group,Commercial,Weekly mowing,Won,98.00,98.00,2.1,3.87,Yes
+2026-04-03,Hill St #157 (res.),Residential,Weekly mowing,Lost,51.00,0.00,0,0.00,
+2026-04-03,Meadow St #126 (res.),Residential,Weekly mowing,Won,83.00,83.00,0.9,2.70,Yes
+2026-04-03,Ridge St #127 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.2,2.50,Yes
+2026-04-04,Main St #149 (res.),Residential,Spring cleanup,Lost,570.00,0.00,0,0.00,
+2026-04-04,Mill St #119 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.2,2.63,Yes
+2026-04-04,Spring St #143 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.0,2.14,Yes
+2026-04-05,Mill St #124 (res.),Residential,Mulch & beds,Won,450.00,450.00,11.6,128.57,Yes
+2026-04-05,Orchard St #136 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.2,2.14,Yes
+2026-04-06,Meadow St #153 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.2,2.22,Yes
+2026-04-06,Park St #103 (res.),Residential,Spring cleanup,Won,390.00,390.00,7.1,33.12,Yes
+2026-04-07,Church St #112 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.7,2.35,Yes
+2026-04-07,Fir Property Group,Commercial,Weekly mowing,Won,127.00,127.00,2.2,5.64,Yes
+2026-04-07,Hill St #157 (res.),Residential,Mulch & beds,Lost,870.00,0.00,0,0.00,
+2026-04-07,Mill St #150 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.2,2.82,Yes
+2026-04-07,Ridge St #154 (res.),Residential,Spring cleanup,Lost,630.00,0.00,0,0.00,
+2026-04-08,Orchard St #142 (res.),Residential,Weekly mowing,Lost,67.00,0.00,0,0.00,
+2026-04-08,Ridge St #127 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.8,3.20,Yes
+2026-04-08,Summit Office Park,Commercial,Spring cleanup,Won,1090.00,1090.00,13.6,120.23,Yes
+2026-04-09,Spring St #158 (res.),Residential,Mulch & beds,Lost,990.00,0.00,0,0.00,
+2026-04-10,Ridge St #113 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.6,2.09,Yes
+2026-04-11,Hazel Property Group,Commercial,Weekly mowing,Won,119.00,119.00,1.7,4.14,Yes
+2026-04-11,Mill St #117 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.90,Yes
+2026-04-11,Mill St #117 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.0,4.27,Yes
+2026-04-12,Mill St #119 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.4,2.58,Yes
+2026-04-12,Spring St #111 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.3,2.43,Yes
+2026-04-13,Spring St #134 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.24,Yes
+2026-04-14,Elm Property Group,Commercial,Weekly mowing,Won,148.00,148.00,1.9,4.78,Yes
+2026-04-14,Park St #116 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-04-14,Spring St #158 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.6,3.37,Yes
+2026-04-15,Church St #112 (res.),Residential,Spring cleanup,Won,230.00,230.00,7.9,20.56,Yes
+2026-04-15,Mill St #107 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.8,1.89,Yes
+2026-04-15,Park St #121 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.75,Yes
+2026-04-15,Ridge St #133 (res.),Residential,Mulch & beds,Won,1360.00,1360.00,12.7,498.06,Yes
+2026-04-16,Church St #132 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.5,2.44,Yes
+2026-04-16,Lake St #135 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.2,4.22,Yes
+2026-04-16,Meadow St #126 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.3,3.63,Yes
+2026-04-16,Mill St #105 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.5,2.24,Yes
+2026-04-16,Park St #130 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.1,3.62,Yes
+2026-04-16,Spring St #139 (res.),Residential,Spring cleanup,Won,620.00,620.00,11.2,64.98,Yes
+2026-04-17,Main St #149 (res.),Residential,Mulch & beds,Won,880.00,880.00,17.4,263.18,Yes
+2026-04-17,Mill St #150 (res.),Residential,Weekly mowing,Lost,64.00,0.00,0,0.00,
+2026-04-18,Ridge St #131 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.1,2.89,Yes
+2026-04-18,Spring St #111 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.8,2.77,Yes
+2026-04-18,Spring St #111 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.8,3.41,Yes
+2026-04-19,Cedar Property Group,Commercial,Weekly mowing,Won,143.00,143.00,2.5,6.52,Yes
+2026-04-19,Mill St #117 (res.),Residential,Weekly mowing,Won,56.00,56.00,0.8,2.06,Yes
+2026-04-20,Church St #112 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.7,2.96,Yes
+2026-04-20,Church St #148 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.1,2.60,Yes
+2026-04-20,Meadow St #126 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.4,1.86,Yes
+2026-04-21,Main St #160 (res.),Residential,Mulch & beds,Lost,1120.00,0.00,0,0.00,
+2026-04-21,Meadow St #141 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.9,2.47,Yes
+2026-04-21,Mill St #114 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.4,2.75,Yes
+2026-04-21,Orchard St #142 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.5,1.93,Yes
+2026-04-21,Park St #103 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.6,2.27,Yes
+2026-04-22,Spring St #106 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.7,2.07,Yes
+2026-04-23,Meadow St #126 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.1,2.27,Yes
+2026-04-24,Birch Property Group,Commercial,Weekly mowing,Lost,99.00,0.00,0,0.00,
+2026-04-24,Mill St #124 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.9,3.13,Yes
+2026-04-24,Mill St #140 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.1,2.72,Yes
+2026-04-25,Meadow St #153 (res.),Residential,Mulch & beds,Won,830.00,830.00,11.2,244.84,Yes
+2026-04-25,Mill St #152 (res.),Residential,Weekly mowing,Won,77.00,77.00,0.8,2.75,Yes
+2026-04-25,Park St #116 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.2,2.72,Yes
+2026-04-26,Ridge St #113 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.53,Yes
+2026-04-26,Spring St #151 (res.),Residential,Mulch & beds,Won,1110.00,1110.00,15.8,405.66,Yes
+2026-04-27,Church St #125 (res.),Residential,Spring cleanup,Won,480.00,480.00,9.0,44.28,Yes
+2026-04-27,Lake St #144 (res.),Residential,Weekly mowing,Won,64.00,64.00,0.9,2.08,Yes
+2026-04-27,Northgate Plaza,Commercial,Spring cleanup,Won,1000.00,1000.00,11.6,113.85,Yes
+2026-04-27,Orchard St #142 (res.),Residential,Weekly mowing,Won,87.00,87.00,0.9,3.87,Yes
+2026-04-28,Alder Property Group,Commercial,Weekly mowing,Won,92.00,92.00,2.5,4.13,Yes
+2026-04-28,Mill St #140 (res.),Residential,Mulch & beds,Lost,1120.00,0.00,0,0.00,
+2026-05-01,Mill St #114 (res.),Residential,Mulch & beds,Lost,1350.00,0.00,0,0.00,
+2026-05-01,Park St #159 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-05-01,Park St #159 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.4,3.73,Yes
+2026-05-02,Lake St #138 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.37,Yes
+2026-05-02,Mill St #114 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.4,2.96,Yes
+2026-05-02,Mill St #119 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.3,3.52,Yes
+2026-05-04,Lake St #135 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.4,1.97,Yes
+2026-05-04,Mill St #117 (res.),Residential,Mulch & beds,Lost,790.00,0.00,0,0.00,
+2026-05-04,Orchard St #136 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.2,3.14,Yes
+2026-05-04,Spring St #151 (res.),Residential,Weekly mowing,Lost,86.00,0.00,0,0.00,
+2026-05-05,Meadow St #126 (res.),Residential,Mulch & beds,Won,1180.00,1180.00,16.6,430.90,Yes
+2026-05-05,Meadow St #147 (res.),Residential,Weekly mowing,Won,60.00,60.00,0.9,2.79,Yes
+2026-05-05,Mill St #140 (res.),Residential,Weekly mowing,Won,78.00,78.00,0.8,2.94,Yes
+2026-05-06,Alder Property Group,Commercial,Weekly mowing,Won,87.00,87.00,1.6,3.01,Yes
+2026-05-06,Lake St #102 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.0,2.43,Yes
+2026-05-07,Park St #103 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.6,3.07,Yes
+2026-05-08,Church St #125 (res.),Residential,Spring cleanup,Lost,520.00,0.00,0,0.00,
+2026-05-08,Meadow St #141 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.1,2.63,Yes
+2026-05-08,Orchard St #142 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.1,2.20,Yes
+2026-05-08,Park St #103 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.4,2.00,Yes
+2026-05-08,Park St #130 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.79,Yes
+2026-05-08,Spring St #120 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.4,3.45,Yes
+2026-05-09,Church St #118 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.5,3.59,Yes
+2026-05-09,Church St #125 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.7,2.65,Yes
+2026-05-09,Church St #156 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.1,2.37,Yes
+2026-05-09,Grace Community Church,Commercial,Weekly mowing,Won,171.00,171.00,2.3,6.01,Yes
+2026-05-09,Lake St #138 (res.),Residential,Mulch & beds,Won,500.00,500.00,15.1,164.25,Yes
+2026-05-09,Main St #160 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.7,3.00,Yes
+2026-05-09,Park St #103 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.40,Yes
+2026-05-09,Summit Office Park,Commercial,Weekly mowing,Won,148.00,148.00,2.5,5.51,Yes
+2026-05-10,Meadow St #128 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.7,1.90,Yes
+2026-05-11,Cedar Property Group,Commercial,Weekly mowing,Won,152.00,152.00,2.5,4.98,Yes
+2026-05-11,Church St #125 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.5,3.84,Yes
+2026-05-12,Mill St #107 (res.),Residential,Spring cleanup,Lost,320.00,0.00,0,0.00,
+2026-05-12,Spring St #120 (res.),Residential,Mulch & beds,Won,1250.00,1250.00,15.8,508.52,Yes
+2026-05-12,Spring St #120 (res.),Residential,Mulch & beds,Won,690.00,690.00,13.1,201.45,Yes
+2026-05-14,Meadow St #126 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.1,3.14,Yes
+2026-05-14,Park St #130 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,2.35,Yes
+2026-05-14,Ridge St #113 (res.),Residential,Weekly mowing,Won,59.00,59.00,0.9,2.22,Yes
+2026-05-15,Meadow St #155 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.27,Yes
+2026-05-16,Ridge St #104 (res.),Residential,Hardscape / patio,Lost,8590.00,0.00,0,0.00,
+2026-05-16,Ridge St #154 (res.),Residential,Hardscape / patio,Lost,8390.00,0.00,0,0.00,
+2026-05-17,Church St #148 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.5,3.52,Yes
+2026-05-17,Lakeview HOA,Commercial,Spring cleanup,Won,1140.00,1140.00,8.5,133.58,Yes
+2026-05-18,Church St #125 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.7,3.20,Yes
+2026-05-18,Meadow St #146 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.3,2.82,Yes
+2026-05-18,Ridge St #154 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.8,3.40,Yes
+2026-05-19,Mill St #114 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.4,3.67,Yes
+2026-05-19,Ridge St #154 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.0,3.20,Yes
+2026-05-20,Cedar Property Group,Commercial,Weekly mowing,Won,93.00,93.00,1.7,3.20,Yes
+2026-05-20,Main St #149 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.4,3.03,Yes
+2026-05-20,Spring St #111 (res.),Residential,Weekly mowing,Lost,57.00,0.00,0,0.00,
+2026-05-21,Fir Property Group,Commercial,Weekly mowing,Won,135.00,135.00,2.2,5.44,Yes
+2026-05-21,Grace Community Church,Commercial,Weekly mowing,Won,153.00,153.00,2.9,6.31,Yes
+2026-05-21,Hill St #157 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.3,3.08,Yes
+2026-05-21,Main St #101 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.8,2.09,Yes
+2026-05-21,Orchard St #142 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.3,2.18,Yes
+2026-05-21,Ridge St #154 (res.),Residential,Spring cleanup,Lost,420.00,0.00,0,0.00,
+2026-05-21,Spring St #143 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.1,2.70,Yes
+2026-05-22,Church St #156 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.2,2.98,Yes
+2026-05-22,Main St #101 (res.),Residential,Spring cleanup,Lost,570.00,0.00,0,0.00,
+2026-05-23,Church St #132 (res.),Residential,Hardscape / patio,Lost,5230.00,0.00,0,0.00,
+2026-05-23,Mill St #107 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.2,2.91,Yes
+2026-05-23,Park St #103 (res.),Residential,Weekly mowing,Won,52.00,52.00,0.8,1.72,Yes
+2026-05-23,Spring St #111 (res.),Residential,Weekly mowing,Won,50.00,50.00,0.9,2.23,Yes
+2026-05-24,Hill St #157 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.1,2.99,Yes
+2026-05-24,Ridge St #127 (res.),Residential,Weekly mowing,Won,47.00,47.00,0.9,1.86,Yes
+2026-05-24,Ridge St #154 (res.),Residential,Hardscape / patio,Lost,6870.00,0.00,0,0.00,
+2026-05-25,Grace Community Church,Commercial,Weekly mowing,Won,170.00,170.00,1.4,6.19,Yes
+2026-05-25,Mill St #119 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.6,2.92,Yes
+2026-05-25,Park St #115 (res.),Residential,Weekly mowing,Won,54.00,54.00,0.8,2.44,Yes
+2026-05-25,Park St #121 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.3,3.04,Yes
+2026-05-25,Ridge St #154 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.8,3.31,Yes
+2026-05-26,Juniper Property Group,Commercial,Mulch & beds,Lost,2200.00,0.00,0,0.00,
+2026-05-26,Park St #130 (res.),Residential,Spring cleanup,Lost,650.00,0.00,0,0.00,
+2026-05-26,Ridge St #131 (res.),Residential,Spring cleanup,Lost,500.00,0.00,0,0.00,
+2026-05-26,Spring St #158 (res.),Residential,Mulch & beds,Lost,1290.00,0.00,0,0.00,
+2026-05-27,Church St #132 (res.),Residential,Mulch & beds,Won,1080.00,1080.00,14.6,368.71,Yes
+2026-05-27,Fir Property Group,Commercial,Spring cleanup,Lost,910.00,0.00,0,0.00,
+2026-05-28,Meadow St #147 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.4,3.22,Yes
+2026-05-28,Northgate Plaza,Commercial,Weekly mowing,Won,131.00,131.00,2.0,5.64,Yes
+2026-05-28,Spring St #134 (res.),Residential,Weekly mowing,Won,74.00,74.00,0.9,3.54,Yes
+2026-06-01,Lake St #135 (res.),Residential,Mulch & beds,Won,490.00,490.00,6.2,179.67,Yes
+2026-06-01,Main St #149 (res.),Residential,Mulch & beds,Lost,850.00,0.00,0,0.00,
+2026-06-01,Meadow St #153 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.5,2.38,Yes
+2026-06-01,Mill St #145 (res.),Residential,Hardscape / patio,Won,11260.00,11260.00,107.0,4988.05,Yes
+2026-06-02,Church St #148 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.5,2.70,Yes
+2026-06-02,Elm Property Group,Commercial,Weekly mowing,Won,113.00,113.00,1.8,5.40,Yes
+2026-06-02,Park St #159 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,3.08,Yes
+2026-06-04,Park St #103 (res.),Residential,Hardscape / patio,Lost,6370.00,0.00,0,0.00,
+2026-06-04,Ridge St #113 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.1,3.37,Yes
+2026-06-05,Alder Property Group,Commercial,Weekly mowing,Won,121.00,121.00,2.1,4.73,Yes
+2026-06-05,Juniper Property Group,Commercial,Weekly mowing,Won,150.00,150.00,1.6,4.99,Yes
+2026-06-05,Lake St #102 (res.),Residential,Weekly mowing,Won,62.00,62.00,0.8,2.02,Yes
+2026-06-05,Ridge St #127 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.4,2.09,Yes
+2026-06-05,Ridge St #127 (res.),Residential,Weekly mowing,Won,72.00,72.00,1.3,3.34,Yes
+2026-06-06,Church St #112 (res.),Residential,Weekly mowing,Won,88.00,88.00,0.9,4.13,Yes
+2026-06-06,Lake St #102 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.7,1.89,Yes
+2026-06-06,Mill St #117 (res.),Residential,Hardscape / patio,Lost,9330.00,0.00,0,0.00,
+2026-06-06,Park St #121 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.4,2.14,Yes
+2026-06-07,Cedar Property Group,Commercial,Weekly mowing,Won,124.00,124.00,2.2,4.86,Yes
+2026-06-07,Meadow St #141 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.5,1.91,Yes
+2026-06-07,Spring St #120 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.5,2.93,Yes
+2026-06-08,Church St #132 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.4,2.85,Yes
+2026-06-08,Mill St #119 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.6,3.15,Yes
+2026-06-09,Juniper Property Group,Commercial,Weekly mowing,Won,110.00,110.00,1.6,3.89,Yes
+2026-06-09,Park St #137 (res.),Residential,Mulch & beds,Won,1220.00,1220.00,7.1,405.00,Yes
+2026-06-09,Spring St #111 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.7,2.42,Yes
+2026-06-10,Spring St #139 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.3,1.75,Yes
+2026-06-11,Orchard St #142 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.3,1.71,Yes
+2026-06-11,Ridge St #104 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.7,2.11,Yes
+2026-06-12,Grace Community Church,Commercial,Weekly mowing,Won,120.00,120.00,1.5,5.37,Yes
+2026-06-12,Main St #108 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.2,2.87,Yes
+2026-06-12,Northgate Plaza,Commercial,Weekly mowing,Won,125.00,125.00,1.6,5.43,Yes
+2026-06-12,Orchard St #136 (res.),Residential,Weekly mowing,Won,90.00,90.00,0.8,4.01,Yes
+2026-06-13,Main St #101 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.3,2.08,Yes
+2026-06-13,Main St #101 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.8,3.36,Yes
+2026-06-15,Lake St #135 (res.),Residential,Weekly mowing,Won,85.00,85.00,1.0,3.51,Yes
+2026-06-15,Meadow St #153 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.6,2.81,Yes
+2026-06-15,Mill St #145 (res.),Residential,Hardscape / patio,Lost,8160.00,0.00,0,0.00,
+2026-06-16,Park St #103 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.2,3.71,Yes
+2026-06-17,Mill St #124 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.0,2.76,Yes
+2026-06-17,Spring St #158 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.4,3.81,Yes
+2026-06-19,Ridge St #104 (res.),Residential,Mulch & beds,Won,660.00,660.00,14.5,226.05,Yes
+2026-06-20,Fir Property Group,Commercial,Mulch & beds,Won,1610.00,1610.00,18.7,478.02,Yes
+2026-06-20,Grace Community Church,Commercial,Weekly mowing,Won,94.00,94.00,1.4,4.40,Yes
+2026-06-20,Main St #149 (res.),Residential,Mulch & beds,Won,640.00,640.00,13.0,242.62,Yes
+2026-06-21,Church St #132 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.1,3.23,Yes
+2026-06-21,Main St #101 (res.),Residential,Weekly mowing,Won,45.00,45.00,1.8,2.06,Yes
+2026-06-21,Mill St #152 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.6,3.11,Yes
+2026-06-21,Park St #103 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.2,2.68,Yes
+2026-06-21,Ridge St #122 (res.),Residential,Weekly mowing,Won,61.00,61.00,0.9,2.31,Yes
+2026-06-22,Hazel Property Group,Commercial,Weekly mowing,Won,146.00,146.00,1.3,6.84,Yes
+2026-06-22,Meadow St #141 (res.),Residential,Weekly mowing,Won,63.00,63.00,0.8,2.06,Yes
+2026-06-22,Meadow St #146 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.6,2.46,Yes
+2026-06-22,Mill St #150 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.1,2.88,Yes
+2026-06-23,Lake St #144 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.4,2.06,Yes
+2026-06-23,Main St #149 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.9,4.14,Yes
+2026-06-23,Ridge St #104 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.6,1.53,Yes
+2026-06-24,Fir Property Group,Commercial,Weekly mowing,Won,154.00,154.00,2.1,6.79,Yes
+2026-06-24,Juniper Property Group,Commercial,Mulch & beds,Won,2160.00,2160.00,25.5,866.23,Yes
+2026-06-25,Mill St #150 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.1,3.28,Yes
+2026-06-26,Church St #132 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.3,1.72,Yes
+2026-06-26,Mill St #124 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.6,3.38,Yes
+2026-06-26,Mill St #150 (res.),Residential,Weekly mowing,Won,91.00,91.00,0.9,3.72,Yes
+2026-06-26,Ridge St #122 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.8,2.60,Yes
+2026-06-26,Spring St #120 (res.),Residential,Mulch & beds,Won,560.00,560.00,14.5,188.80,Yes
+2026-06-26,Spring St #151 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.0,3.46,Yes
+2026-06-27,Church St #156 (res.),Residential,Weekly mowing,Lost,75.00,0.00,0,0.00,
+2026-06-27,Fir Property Group,Commercial,Mulch & beds,Lost,2100.00,0.00,0,0.00,
+2026-06-27,Hill St #157 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.1,4.01,Yes
+2026-06-27,Ridge St #154 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.7,2.28,Yes
+2026-06-28,Birch Property Group,Commercial,Weekly mowing,Won,159.00,159.00,2.8,6.89,Yes
+2026-06-28,Hazel Property Group,Commercial,Weekly mowing,Won,134.00,134.00,2.8,4.89,Yes
+2026-06-28,Park St #116 (res.),Residential,Weekly mowing,Won,95.00,95.00,0.8,3.43,Yes
+2026-07-01,Elm Property Group,Commercial,Weekly mowing,Won,117.00,117.00,1.8,5.38,Yes
+2026-07-01,Mill St #105 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.5,3.02,Yes
+2026-07-01,Park St #137 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.3,3.33,Yes
+2026-07-01,Spring St #120 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.7,3.11,Yes
+2026-07-02,Orchard St #142 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.4,3.20,Yes
+2026-07-02,Ridge St #122 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.5,2.96,Yes
+2026-07-03,Mill St #150 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.5,2.97,Yes
+2026-07-04,Orchard St #142 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.8,2.48,Yes
+2026-07-04,Spring St #143 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.6,1.89,Yes
+2026-07-05,Gum Property Group,Commercial,Weekly mowing,Won,106.00,106.00,2.7,4.71,Yes
+2026-07-05,Main St #149 (res.),Residential,Weekly mowing,Won,70.00,70.00,0.9,3.30,Yes
+2026-07-05,Meadow St #123 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.4,2.70,Yes
+2026-07-05,Spring St #143 (res.),Residential,Weekly mowing,Won,63.00,63.00,1.4,2.87,Yes
+2026-07-06,Church St #118 (res.),Residential,Hardscape / patio,Lost,13080.00,0.00,0,0.00,
+2026-07-06,Mill St #124 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.3,3.17,Yes
+2026-07-07,Main St #149 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.3,1.85,Yes
+2026-07-08,Cedar Property Group,Commercial,Weekly mowing,Won,141.00,141.00,1.9,6.65,No
+2026-07-08,Gum Property Group,Commercial,Hardscape / patio,Lost,12950.00,0.00,0,0.00,
+2026-07-08,Spring St #106 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.6,2.25,Yes
+2026-07-09,Lake St #138 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,2.46,Yes
+2026-07-10,Meadow St #153 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.8,3.87,Yes
+2026-07-10,Riverside Dental,Commercial,Weekly mowing,Won,107.00,107.00,1.4,4.36,Yes
+2026-07-10,Spring St #134 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.1,3.26,Yes
+2026-07-11,Church St #132 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.0,1.91,Yes
+2026-07-11,Meadow St #128 (res.),Residential,Weekly mowing,Lost,90.00,0.00,0,0.00,
+2026-07-11,Ridge St #133 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.2,2.99,Yes
+2026-07-12,Lake St #102 (res.),Residential,Hardscape / patio,Lost,10420.00,0.00,0,0.00,
+2026-07-12,Meadow St #128 (res.),Residential,Weekly mowing,Won,78.00,78.00,0.9,2.73,Yes
+2026-07-13,Main St #160 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.8,2.94,Yes
+2026-07-15,Lakeview HOA,Commercial,Weekly mowing,Won,103.00,103.00,1.6,3.96,Yes
+2026-07-15,Mill St #152 (res.),Residential,Weekly mowing,Lost,94.00,0.00,0,0.00,
+2026-07-15,Park St #116 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.8,3.01,Yes
+2026-07-15,Spring St #158 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.3,4.28,Yes
+2026-07-16,Birch Property Group,Commercial,Weekly mowing,Won,103.00,103.00,2.4,3.66,Yes
+2026-07-16,Riverside Dental,Commercial,Weekly mowing,Won,120.00,120.00,2.3,5.15,Yes
+2026-07-17,Lake St #138 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.0,3.07,Yes
+2026-07-17,Ridge St #133 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.2,1.81,Yes
+2026-07-18,Lakeview HOA,Commercial,Weekly mowing,Won,126.00,126.00,1.4,4.66,Yes
+2026-07-18,Ridge St #131 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.0,2.42,Yes
+2026-07-19,Church St #118 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.07,Yes
+2026-07-19,Fir Property Group,Commercial,Weekly mowing,Won,154.00,154.00,1.4,6.20,Yes
+2026-07-19,Fir Property Group,Commercial,Weekly mowing,Won,82.00,82.00,2.0,3.17,Yes
+2026-07-19,Meadow St #123 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.5,3.14,Yes
+2026-07-19,Meadow St #126 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.2,4.14,Yes
+2026-07-19,Meadow St #153 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.6,4.13,Yes
+2026-07-19,Park St #103 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.0,2.19,Yes
+2026-07-19,Ridge St #113 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.9,3.10,Yes
+2026-07-19,Ridge St #131 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.3,2.39,Yes
+2026-07-20,Juniper Property Group,Commercial,Weekly mowing,Won,155.00,155.00,2.0,6.11,Yes
+2026-07-20,Park St #115 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.5,3.07,Yes
+2026-07-21,Main St #108 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.4,2.52,Yes
+2026-07-21,Ridge St #127 (res.),Residential,Weekly mowing,Won,75.00,75.00,0.8,3.56,Yes
+2026-07-22,Main St #101 (res.),Residential,Weekly mowing,Won,79.00,79.00,0.9,3.00,Yes
+2026-07-23,Meadow St #146 (res.),Residential,Weekly mowing,Won,51.00,51.00,0.8,2.26,Yes
+2026-07-23,Riverside Dental,Commercial,Weekly mowing,Won,162.00,162.00,1.9,5.82,Yes
+2026-07-23,Spring St #151 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.0,3.35,Yes
+2026-07-25,Lake St #102 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.1,2.98,Yes
+2026-07-26,Riverside Dental,Commercial,Weekly mowing,Won,90.00,90.00,1.3,3.22,Yes
+2026-07-27,Birch Property Group,Commercial,Weekly mowing,Won,147.00,147.00,2.5,5.82,Yes
+2026-07-27,Church St #148 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.56,Yes
+2026-07-28,Gum Property Group,Commercial,Weekly mowing,Won,121.00,121.00,1.8,4.15,Yes
+2026-07-28,Lake St #135 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.0,2.96,Yes
+2026-07-28,Main St #108 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.3,2.79,Yes
+2026-07-28,Main St #160 (res.),Residential,Hardscape / patio,Won,6400.00,6400.00,94.4,2863.91,Yes
+2026-08-01,Main St #149 (res.),Residential,Weekly mowing,Won,84.00,84.00,0.8,3.84,Yes
+2026-08-01,Mill St #114 (res.),Residential,Weekly mowing,Won,68.00,68.00,0.9,3.16,Yes
+2026-08-02,Church St #118 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.1,2.84,Yes
+2026-08-02,Lakeview HOA,Commercial,Weekly mowing,Won,90.00,90.00,2.0,3.70,Yes
+2026-08-02,Summit Office Park,Commercial,Weekly mowing,Won,156.00,156.00,1.5,5.17,Yes
+2026-08-03,Church St #156 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.5,2.07,Yes
+2026-08-03,Lake St #102 (res.),Residential,Weekly mowing,Won,46.00,46.00,0.9,1.74,Yes
+2026-08-03,Lake St #138 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.2,2.59,Yes
+2026-08-03,Meadow St #141 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.5,3.23,Yes
+2026-08-04,Lake St #144 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.8,2.67,Yes
+2026-08-04,Ridge St #154 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.3,2.09,Yes
+2026-08-05,Ridge St #110 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.3,2.14,Yes
+2026-08-05,Riverside Dental,Commercial,Weekly mowing,Won,137.00,137.00,1.4,5.87,Yes
+2026-08-06,Meadow St #129 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.4,2.16,Yes
+2026-08-06,Park St #130 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.4,2.39,Yes
+2026-08-07,Ridge St #133 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.3,3.05,Yes
+2026-08-08,Cedar Property Group,Commercial,Weekly mowing,Won,113.00,113.00,1.6,4.18,Yes
+2026-08-08,Church St #148 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.3,3.20,Yes
+2026-08-08,Ridge St #113 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.8,3.12,Yes
+2026-08-08,Spring St #106 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.2,2.32,Yes
+2026-08-10,Meadow St #141 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,1.92,Yes
+2026-08-10,Ridge St #127 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.4,3.42,Yes
+2026-08-11,Meadow St #141 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.5,1.80,Yes
+2026-08-11,Spring St #120 (res.),Residential,Weekly mowing,Won,90.00,90.00,0.8,3.12,Yes
+2026-08-12,Meadow St #146 (res.),Residential,Hardscape / patio,Won,7760.00,7760.00,67.0,3028.71,Yes
+2026-08-12,Mill St #114 (res.),Residential,Hardscape / patio,Lost,3580.00,0.00,0,0.00,
+2026-08-12,Orchard St #136 (res.),Residential,Weekly mowing,Won,61.00,61.00,0.8,2.84,Yes
+2026-08-12,Ridge St #122 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.2,2.38,Yes
+2026-08-12,Ridge St #122 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.07,Yes
+2026-08-12,Spring St #106 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.8,2.76,Yes
+2026-08-13,Orchard St #136 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.0,2.77,Yes
+2026-08-13,Park St #103 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.0,3.34,Yes
+2026-08-15,Lakeview HOA,Commercial,Weekly mowing,Won,125.00,125.00,1.8,5.48,Yes
+2026-08-16,Park St #121 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.3,2.98,Yes
+2026-08-16,Park St #130 (res.),Residential,Weekly mowing,Won,56.00,56.00,0.9,2.25,Yes
+2026-08-17,Ridge St #154 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.3,3.73,Yes
+2026-08-18,Ridge St #154 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.61,Yes
+2026-08-18,Summit Office Park,Commercial,Weekly mowing,Won,156.00,156.00,1.3,6.41,Yes
+2026-08-19,Lake St #138 (res.),Residential,Weekly mowing,Lost,93.00,0.00,0,0.00,
+2026-08-19,Meadow St #155 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.2,2.98,Yes
+2026-08-19,Mill St #117 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.08,Yes
+2026-08-19,Park St #115 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.8,1.51,Yes
+2026-08-19,Spring St #134 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.5,2.18,Yes
+2026-08-20,Park St #116 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.1,3.51,Yes
+2026-08-21,Juniper Property Group,Commercial,Weekly mowing,Won,119.00,119.00,2.4,4.10,Yes
+2026-08-21,Meadow St #128 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.1,2.60,Yes
+2026-08-21,Spring St #120 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.4,1.86,Yes
+2026-08-21,Spring St #158 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.6,4.12,Yes
+2026-08-23,Juniper Property Group,Commercial,Weekly mowing,Won,105.00,105.00,2.8,4.43,Yes
+2026-08-23,Meadow St #126 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.0,1.73,Yes
+2026-08-23,Ridge St #122 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.8,1.67,Yes
+2026-08-23,Ridge St #131 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.3,2.23,Yes
+2026-08-24,Church St #125 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.1,2.05,Yes
+2026-08-24,Mill St #119 (res.),Residential,Weekly mowing,Won,45.00,45.00,1.5,1.85,Yes
+2026-08-25,Hazel Property Group,Commercial,Weekly mowing,Won,82.00,82.00,1.5,3.28,Yes
+2026-08-25,Mill St #124 (res.),Residential,Hardscape / patio,Lost,8840.00,0.00,0,0.00,
+2026-08-25,Mill St #124 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.0,3.19,Yes
+2026-08-26,Birch Property Group,Commercial,Weekly mowing,Won,97.00,97.00,2.4,3.71,Yes
+2026-08-26,Main St #108 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,2.30,Yes
+2026-08-26,Mill St #124 (res.),Residential,Hardscape / patio,Lost,12890.00,0.00,0,0.00,
+2026-08-26,Spring St #151 (res.),Residential,Weekly mowing,Won,57.00,57.00,0.9,1.89,Yes
+2026-08-27,Gum Property Group,Commercial,Weekly mowing,Won,162.00,162.00,2.1,6.48,Yes
+2026-08-27,Ridge St #154 (res.),Residential,Weekly mowing,Won,55.00,55.00,0.8,2.19,Yes
+2026-08-28,Church St #125 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.1,4.17,Yes
+2026-09-01,Main St #108 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.4,1.68,Yes
+2026-09-01,Park St #121 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.3,3.67,Yes
+2026-09-01,Spring St #120 (res.),Residential,Weekly mowing,Won,53.00,53.00,0.9,1.84,Yes
+2026-09-02,Dogwood Property Group,Commercial,Mulch & beds,Won,1970.00,1970.00,9.1,742.18,Yes
+2026-09-02,Ridge St #113 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.41,Yes
+2026-09-03,Gum Property Group,Commercial,Weekly mowing,Won,142.00,142.00,1.6,5.40,Yes
+2026-09-03,Meadow St #129 (res.),Residential,Mulch & beds,Won,750.00,750.00,11.5,304.64,Yes
+2026-09-03,Mill St #114 (res.),Residential,Weekly mowing,Won,52.00,52.00,0.9,2.34,Yes
+2026-09-04,Church St #132 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.8,3.34,Yes
+2026-09-04,Meadow St #155 (res.),Residential,Mulch & beds,Lost,1140.00,0.00,0,0.00,
+2026-09-05,Church St #125 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.7,3.75,Yes
+2026-09-05,Dogwood Property Group,Commercial,Weekly mowing,Lost,117.00,0.00,0,0.00,
+2026-09-05,Ridge St #113 (res.),Residential,Hardscape / patio,Won,8940.00,8940.00,119.1,3416.37,Yes
+2026-09-06,Dogwood Property Group,Commercial,Weekly mowing,Won,142.00,142.00,2.3,4.95,Yes
+2026-09-07,Ridge St #127 (res.),Residential,Weekly mowing,Lost,84.00,0.00,0,0.00,
+2026-09-07,Spring St #106 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.2,2.92,Yes
+2026-09-07,Spring St #151 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.7,2.61,Yes
+2026-09-08,Church St #118 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.1,3.80,Yes
+2026-09-08,Lakeview HOA,Commercial,Weekly mowing,Won,105.00,105.00,2.0,4.57,Yes
+2026-09-08,Main St #160 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.5,4.50,Yes
+2026-09-08,Mill St #145 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.8,1.85,Yes
+2026-09-09,Church St #125 (res.),Residential,Hardscape / patio,Lost,6180.00,0.00,0,0.00,
+2026-09-09,Juniper Property Group,Commercial,Weekly mowing,Won,83.00,83.00,1.7,3.59,Yes
+2026-09-09,Main St #101 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.6,3.48,Yes
+2026-09-09,Mill St #145 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.1,1.75,Yes
+2026-09-10,Mill St #117 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.7,3.03,Yes
+2026-09-10,Mill St #152 (res.),Residential,Weekly mowing,Lost,51.00,0.00,0,0.00,
+2026-09-10,Orchard St #136 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.1,3.80,Yes
+2026-09-10,Spring St #106 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.2,1.99,Yes
+2026-09-11,Main St #101 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.7,2.28,Yes
+2026-09-11,Mill St #117 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.4,3.98,Yes
+2026-09-11,Mill St #140 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.6,2.58,Yes
+2026-09-11,Park St #121 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.5,1.79,Yes
+2026-09-12,Gum Property Group,Commercial,Weekly mowing,Won,122.00,122.00,2.7,4.11,Yes
+2026-09-12,Main St #149 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.7,2.64,Yes
+2026-09-13,Meadow St #141 (res.),Residential,Weekly mowing,Won,85.00,85.00,1.2,2.81,Yes
+2026-09-13,Meadow St #146 (res.),Residential,Weekly mowing,Lost,83.00,0.00,0,0.00,
+2026-09-13,Northgate Plaza,Commercial,Weekly mowing,Won,158.00,158.00,1.3,6.85,Yes
+2026-09-13,Park St #121 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.5,3.10,Yes
+2026-09-13,Spring St #158 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.4,2.64,Yes
+2026-09-14,Cedar Property Group,Commercial,Mulch & beds,Won,2310.00,2310.00,18.2,812.31,Yes
+2026-09-14,Lake St #144 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.5,3.08,Yes
+2026-09-14,Mill St #117 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.5,2.58,Yes
+2026-09-14,Mill St #152 (res.),Residential,Mulch & beds,Won,620.00,620.00,16.0,184.84,Yes
+2026-09-14,Summit Office Park,Commercial,Weekly mowing,Won,148.00,148.00,2.0,6.01,Yes
+2026-09-15,Meadow St #126 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.0,2.41,Yes
+2026-09-16,Park St #116 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.6,2.74,Yes
+2026-09-16,Ridge St #110 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.2,1.69,Yes
+2026-09-17,Church St #132 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.8,4.25,Yes
+2026-09-17,Mill St #150 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.7,2.83,Yes
+2026-09-17,Spring St #143 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.4,3.21,Yes
+2026-09-18,Church St #148 (res.),Residential,Weekly mowing,Lost,72.00,0.00,0,0.00,
+2026-09-18,Hill St #157 (res.),Residential,Hardscape / patio,Won,7910.00,7910.00,64.4,3809.60,Yes
+2026-09-18,Park St #137 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.1,2.36,Yes
+2026-09-19,Church St #148 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.1,3.14,Yes
+2026-09-19,Ridge St #127 (res.),Residential,Hardscape / patio,Lost,12080.00,0.00,0,0.00,
+2026-09-19,Ridge St #131 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.1,3.87,Yes
+2026-09-20,Meadow St #155 (res.),Residential,Mulch & beds,Won,1100.00,1100.00,13.7,358.74,Yes
+2026-09-20,Ridge St #110 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.7,4.00,Yes
+2026-09-21,Mill St #152 (res.),Residential,Weekly mowing,Won,54.00,54.00,0.8,1.84,Yes
+2026-09-22,Meadow St #129 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.55,Yes
+2026-09-22,Ridge St #113 (res.),Residential,Mulch & beds,Won,770.00,770.00,13.8,275.31,Yes
+2026-09-22,Ridge St #127 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.5,2.86,Yes
+2026-09-24,Meadow St #109 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.6,3.45,Yes
+2026-09-24,Mill St #150 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.2,2.88,Yes
+2026-09-25,Meadow St #147 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.3,4.08,Yes
+2026-09-25,Mill St #107 (res.),Residential,Mulch & beds,Won,970.00,970.00,11.0,385.61,Yes
+2026-09-25,Park St #130 (res.),Residential,Mulch & beds,Won,470.00,470.00,6.0,185.39,Yes
+2026-09-25,Spring St #139 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.11,Yes
+2026-09-26,Ridge St #104 (res.),Residential,Weekly mowing,Won,88.00,88.00,0.9,3.68,Yes
+2026-09-27,Main St #108 (res.),Residential,Weekly mowing,Won,49.00,49.00,0.8,2.13,Yes
+2026-09-27,Spring St #106 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.7,2.14,Yes
+2026-09-28,Summit Office Park,Commercial,Weekly mowing,Won,163.00,163.00,1.9,7.47,Yes
+2026-10-01,Mill St #140 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.7,2.37,Yes
+2026-10-01,Ridge St #127 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.5,2.93,Yes
+2026-10-02,Ridge St #110 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.58,Yes
+2026-10-03,Lakeview HOA,Commercial,Weekly mowing,Won,160.00,160.00,2.1,5.96,Yes
+2026-10-04,Mill St #114 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.3,3.48,Yes
+2026-10-05,Mill St #150 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.0,1.94,Yes
+2026-10-06,Orchard St #142 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.0,4.17,Yes
+2026-10-07,Cedar Property Group,Commercial,Weekly mowing,Won,116.00,116.00,2.6,3.90,Yes
+2026-10-07,Northgate Plaza,Commercial,Weekly mowing,Won,108.00,108.00,1.8,4.29,Yes
+2026-10-07,Park St #137 (res.),Residential,Weekly mowing,Lost,70.00,0.00,0,0.00,
+2026-10-08,Ridge St #122 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.4,4.05,Yes
+2026-10-09,Main St #108 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.4,1.99,Yes
+2026-10-09,Meadow St #146 (res.),Residential,Fall cleanup,Won,660.00,660.00,6.3,41.66,Yes
+2026-10-09,Ridge St #113 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.8,2.75,Yes
+2026-10-10,Fir Property Group,Commercial,Weekly mowing,Won,130.00,130.00,2.8,5.54,Yes
+2026-10-11,Mill St #119 (res.),Residential,Weekly mowing,Won,63.00,63.00,1.4,2.39,Yes
+2026-10-11,Ridge St #131 (res.),Residential,Fall cleanup,Won,370.00,370.00,11.3,21.76,Yes
+2026-10-12,Cedar Property Group,Commercial,Fall cleanup,Lost,670.00,0.00,0,0.00,
+2026-10-12,Meadow St #123 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.7,3.41,Yes
+2026-10-12,Northgate Plaza,Commercial,Weekly mowing,Won,125.00,125.00,1.9,5.60,Yes
+2026-10-12,Park St #130 (res.),Residential,Weekly mowing,Won,76.00,76.00,0.9,2.76,Yes
+2026-10-12,Spring St #151 (res.),Residential,Weekly mowing,Won,70.00,70.00,0.9,2.78,Yes
+2026-10-12,Spring St #151 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.5,3.42,Yes
+2026-10-14,Birch Property Group,Commercial,Weekly mowing,Won,85.00,85.00,1.4,3.53,Yes
+2026-10-14,Park St #103 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.5,2.10,Yes
+2026-10-15,Church St #112 (res.),Residential,Weekly mowing,Won,66.00,66.00,0.9,2.99,Yes
+2026-10-15,Park St #115 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.5,3.87,Yes
+2026-10-15,Spring St #151 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.0,2.27,Yes
+2026-10-16,Hill St #157 (res.),Residential,Weekly mowing,Lost,70.00,0.00,0,0.00,
+2026-10-16,Meadow St #155 (res.),Residential,Fall cleanup,Lost,550.00,0.00,0,0.00,
+2026-10-16,Park St #121 (res.),Residential,Fall cleanup,Won,670.00,670.00,9.5,37.98,Yes
+2026-10-16,Ridge St #154 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.9,3.16,Yes
+2026-10-17,Alder Property Group,Commercial,Weekly mowing,Won,163.00,163.00,1.9,7.76,Yes
+2026-10-19,Elm Property Group,Commercial,Weekly mowing,Won,147.00,147.00,2.9,6.43,Yes
+2026-10-19,Meadow St #126 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.7,3.03,Yes
+2026-10-19,Orchard St #142 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.6,2.66,Yes
+2026-10-19,Park St #116 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.5,2.47,Yes
+2026-10-20,Ridge St #113 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.2,3.40,Yes
+2026-10-21,Hazel Property Group,Commercial,Weekly mowing,Won,108.00,108.00,1.5,3.87,Yes
+2026-10-21,Meadow St #123 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.3,3.28,Yes
+2026-10-22,Alder Property Group,Commercial,Weekly mowing,Won,116.00,116.00,2.5,4.98,Yes
+2026-10-22,Main St #160 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.2,3.34,Yes
+2026-10-23,Gum Property Group,Commercial,Weekly mowing,Won,140.00,140.00,1.5,6.01,Yes
+2026-10-23,Mill St #145 (res.),Residential,Weekly mowing,Won,82.00,82.00,1.0,3.73,Yes
+2026-10-23,Northgate Plaza,Commercial,Weekly mowing,Won,119.00,119.00,2.8,4.06,Yes
+2026-10-23,Ridge St #104 (res.),Residential,Weekly mowing,Won,81.00,81.00,0.9,3.83,Yes
+2026-10-23,Spring St #158 (res.),Residential,Fall cleanup,Won,370.00,370.00,8.6,25.09,Yes
+2026-10-24,Juniper Property Group,Commercial,Weekly mowing,Won,103.00,103.00,1.4,3.38,Yes
+2026-10-24,Juniper Property Group,Commercial,Weekly mowing,Won,140.00,140.00,1.4,6.23,Yes
+2026-10-24,Lake St #144 (res.),Residential,Fall cleanup,Won,390.00,390.00,6.4,22.30,Yes
+2026-10-24,Mill St #152 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.5,2.33,Yes
+2026-10-24,Park St #121 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.7,2.51,Yes
+2026-10-24,Spring St #111 (res.),Residential,Weekly mowing,Won,63.00,63.00,0.9,2.02,Yes
+2026-10-24,Spring St #151 (res.),Residential,Weekly mowing,Won,53.00,53.00,0.8,1.73,Yes
+2026-10-25,Dogwood Property Group,Commercial,Weekly mowing,Won,103.00,103.00,2.2,4.74,Yes
+2026-10-25,Dogwood Property Group,Commercial,Weekly mowing,Won,133.00,133.00,2.2,4.47,No
+2026-10-26,Lake St #135 (res.),Residential,Weekly mowing,Won,58.00,58.00,0.9,2.35,Yes
+2026-10-26,Ridge St #127 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.1,2.66,Yes
+2026-10-26,Ridge St #154 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.5,2.13,Yes
+2026-10-26,Riverside Dental,Commercial,Weekly mowing,Won,96.00,96.00,2.3,4.51,Yes
+2026-10-26,Spring St #158 (res.),Residential,Fall cleanup,Won,310.00,310.00,11.0,16.09,Yes
+2026-10-27,Birch Property Group,Commercial,Weekly mowing,Won,131.00,131.00,2.5,6.06,Yes
+2026-10-27,Church St #118 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.0,1.98,Yes
+2026-10-27,Gum Property Group,Commercial,Weekly mowing,Lost,105.00,0.00,0,0.00,
+2026-10-27,Spring St #106 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.39,Yes
+2026-10-27,Spring St #106 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.7,2.77,Yes
+2026-10-27,Spring St #111 (res.),Residential,Fall cleanup,Won,600.00,600.00,5.2,39.70,Yes
+2026-10-27,Spring St #120 (res.),Residential,Weekly mowing,Won,45.00,45.00,0.8,1.52,Yes
+2026-10-28,Lake St #138 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,2.62,Yes
+2026-11-04,Cedar Property Group,Commercial,Fall cleanup,Lost,970.00,0.00,0,0.00,
+2026-11-09,Main St #101 (res.),Residential,Fall cleanup,Lost,270.00,0.00,0,0.00,
+2026-11-13,Ridge St #122 (res.),Residential,Fall cleanup,Won,410.00,410.00,11.0,24.91,Yes
+2026-11-19,Spring St #139 (res.),Residential,Fall cleanup,Won,670.00,670.00,5.9,33.28,Yes
+2026-11-21,Main St #108 (res.),Residential,Fall cleanup,Won,600.00,600.00,11.5,39.49,Yes
+2026-11-22,Elm Property Group,Commercial,Fall cleanup,Won,560.00,560.00,7.2,32.43,Yes
+2026-11-22,Meadow St #128 (res.),Residential,Fall cleanup,Won,430.00,430.00,6.2,29.36,No
+2026-11-25,Ridge St #154 (res.),Residential,Fall cleanup,Lost,440.00,0.00,0,0.00,
+2026-11-27,Park St #115 (res.),Residential,Fall cleanup,Lost,550.00,0.00,0,0.00,
+2026-12-01,Lakeview HOA,Commercial,Snow removal,Won,210.00,210.00,1.9,10.27,Yes
+2026-12-02,Hazel Property Group,Commercial,Snow removal,Won,190.00,190.00,4.6,8.89,Yes
+2026-12-03,Fir Property Group,Commercial,Snow removal,Lost,550.00,0.00,0,0.00,
+2026-12-04,Fir Property Group,Commercial,Snow removal,Won,650.00,650.00,6.4,37.85,No
+2026-12-04,Riverside Dental,Commercial,Snow removal,Lost,790.00,0.00,0,0.00,
+2026-12-05,Main St #108 (res.),Residential,Snow removal,Won,140.00,140.00,2.1,5.63,No
+2026-12-07,Summit Office Park,Commercial,Snow removal,Lost,250.00,0.00,0,0.00,
+2026-12-09,Main St #149 (res.),Residential,Snow removal,Lost,330.00,0.00,0,0.00,
+2026-12-12,Alder Property Group,Commercial,Snow removal,Open quote,670.00,0.00,0,0.00,
+2026-12-12,Spring St #134 (res.),Residential,Snow removal,Open quote,90.00,0.00,0,0.00,
+2026-12-15,Grace Community Church,Commercial,Snow removal,Won,540.00,540.00,2.1,23.39,No
+2026-12-17,Mill St #119 (res.),Residential,Snow removal,Won,410.00,410.00,2.9,23.61,Yes
+2026-12-17,Mill St #124 (res.),Residential,Snow removal,Won,80.00,80.00,2.8,3.84,Yes
+2026-12-17,Mill St #150 (res.),Residential,Snow removal,Open quote,140.00,0.00,0,0.00,
+2026-12-18,Mill St #117 (res.),Residential,Snow removal,Open quote,90.00,0.00,0,0.00,
+2026-12-19,Northgate Plaza,Commercial,Snow removal,Lost,720.00,0.00,0,0.00,
+2026-12-20,Juniper Property Group,Commercial,Snow removal,Open quote,300.00,0.00,0,0.00,
+2026-12-21,Meadow St #123 (res.),Residential,Snow removal,Open quote,180.00,0.00,0,0.00,
+2026-12-23,Gum Property Group,Commercial,Snow removal,Open quote,540.00,0.00,0,0.00,
+2026-12-23,Meadow St #153 (res.),Residential,Snow removal,Won,440.00,440.00,2.2,24.74,No
+2026-12-24,Alder Property Group,Commercial,Snow removal,Won,750.00,750.00,1.9,33.08,Yes
+2026-12-24,Juniper Property Group,Commercial,Snow removal,Open quote,290.00,0.00,0,0.00,
+2026-12-26,Grace Community Church,Commercial,Snow removal,Open quote,130.00,0.00,0,0.00,
+2026-12-26,Mill St #150 (res.),Residential,Snow removal,Lost,80.00,0.00,0,0.00,
+2026-12-27,Summit Office Park,Commercial,Snow removal,Won,180.00,180.00,2.6,8.11,Yes

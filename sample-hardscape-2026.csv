@@ -1,0 +1,161 @@
+date,customer,customer_type,service,status,quote_amount,revenue,labor_hours,materials_cost,paid
+2026-01-05,Meadow St #223 (res.),Residential,Chimney & brick repair,Lost,810.00,0.00,0,0.00,
+2026-01-11,Park St #224 (res.),Residential,Chimney & brick repair,Lost,2850.00,0.00,0,0.00,
+2026-01-22,Granite Property Group,Commercial,Chimney & brick repair,Lost,5780.00,0.00,0,0.00,
+2026-01-24,Summer St #290 (res.),Residential,Chimney & brick repair,Lost,2610.00,0.00,0,0.00,
+2026-02-09,Orchard St #249 (res.),Residential,Chimney & brick repair,Won,4970.00,4970.00,78.2,936.63,Yes
+2026-02-15,Harbor Condo Trust,Commercial,Chimney & brick repair,Lost,2160.00,0.00,0,0.00,
+2026-02-16,Summer St #211 (res.),Residential,Chimney & brick repair,Lost,6250.00,0.00,0,0.00,
+2026-02-18,Harbor Condo Trust,Commercial,Chimney & brick repair,Lost,5980.00,0.00,0,0.00,
+2026-02-21,Hill St #311 (res.),Residential,Chimney & brick repair,Lost,2950.00,0.00,0,0.00,
+2026-02-22,Forest St #260 (res.),Residential,Chimney & brick repair,Lost,5060.00,0.00,0,0.00,
+2026-03-02,Hill St #203 (res.),Residential,Chimney & brick repair,Lost,4130.00,0.00,0,0.00,
+2026-03-08,Hill St #254 (res.),Residential,Chimney & brick repair,Won,4770.00,4770.00,74.6,838.35,Yes
+2026-03-22,Meadow St #223 (res.),Residential,Chimney & brick repair,Won,1830.00,1830.00,27.8,348.33,Yes
+2026-03-27,Spring St #246 (res.),Residential,Chimney & brick repair,Lost,2340.00,0.00,0,0.00,
+2026-04-02,Lake St #230 (res.),Residential,Retaining wall,Won,4310.00,4310.00,47.0,1612.91,Yes
+2026-04-02,Orchard St #216 (res.),Residential,Chimney & brick repair,Lost,3270.00,0.00,0,0.00,
+2026-04-03,Ridge St #275 (res.),Residential,Paver patio,Won,17460.00,17460.00,182.9,7830.04,Yes
+2026-04-04,Summer St #288 (res.),Residential,Retaining wall,Lost,13300.00,0.00,0,0.00,
+2026-04-07,Granite Property Group,Commercial,Retaining wall,Won,15150.00,15150.00,153.5,6607.24,Yes
+2026-04-08,Mill St #286 (res.),Residential,Walkway & steps,Won,4440.00,4440.00,51.6,1419.87,Yes
+2026-04-09,Park St #318 (res.),Residential,Paver patio,Won,9670.00,9670.00,97.4,4085.76,Yes
+2026-04-10,Mill St #259 (res.),Residential,Chimney & brick repair,Lost,5200.00,0.00,0,0.00,
+2026-04-10,Mill St #302 (res.),Residential,Paver patio,Won,22780.00,22780.00,270.5,8184.86,Yes
+2026-04-11,Ridge St #303 (res.),Residential,Walkway & steps,Lost,7970.00,0.00,0,0.00,
+2026-04-12,Ridge St #266 (res.),Residential,Chimney & brick repair,Lost,1610.00,0.00,0,0.00,
+2026-04-13,Mill St #218 (res.),Residential,Chimney & brick repair,Won,5370.00,5370.00,73.2,996.12,Yes
+2026-04-14,Hill St #254 (res.),Residential,Walkway & steps,Won,4350.00,4350.00,48.9,1576.77,Yes
+2026-04-15,Hill St #254 (res.),Residential,Retaining wall,Lost,23970.00,0.00,0,0.00,
+2026-04-17,St. Mark Parish,Commercial,Retaining wall,Lost,24830.00,0.00,0,0.00,
+2026-04-19,Brookside HOA,Commercial,Chimney & brick repair,Lost,4560.00,0.00,0,0.00,
+2026-04-20,Hill St #281 (res.),Residential,Chimney & brick repair,Won,2940.00,2940.00,36.7,512.31,Yes
+2026-04-21,Mill St #214 (res.),Residential,Paver patio,Lost,17340.00,0.00,0,0.00,
+2026-04-22,Mill St #274 (res.),Residential,Paver patio,Lost,12380.00,0.00,0,0.00,
+2026-04-22,St. Mark Parish,Commercial,Chimney & brick repair,Won,910.00,910.00,11.6,176.54,Yes
+2026-04-23,Ridge St #236 (res.),Residential,Paver patio,Won,20790.00,20790.00,226.3,10251.19,Yes
+2026-05-01,Spring St #219 (res.),Residential,Fire pit / outdoor kitchen,Lost,5890.00,0.00,0,0.00,
+2026-05-03,Lake St #315 (res.),Residential,Paver patio,Won,19000.00,19000.00,205.5,8530.16,Yes
+2026-05-04,Lake St #217 (res.),Residential,Driveway apron & curbing,Lost,3680.00,0.00,0,0.00,
+2026-05-08,Church St #245 (res.),Residential,Paver patio,Lost,15710.00,0.00,0,0.00,
+2026-05-10,Mill St #274 (res.),Residential,Paver patio,Won,23520.00,23520.00,224.7,9953.68,Yes
+2026-05-11,Spring St #233 (res.),Residential,Paver patio,Lost,9570.00,0.00,0,0.00,
+2026-05-12,Hill St #204 (res.),Residential,Fire pit / outdoor kitchen,Lost,12400.00,0.00,0,0.00,
+2026-05-14,Mill St #286 (res.),Residential,Fire pit / outdoor kitchen,Won,12050.00,12050.00,102.6,5097.09,Yes
+2026-05-17,St. Mark Parish,Commercial,Driveway apron & curbing,Won,5410.00,5410.00,36.3,2127.64,Yes
+2026-05-18,Park St #273 (res.),Residential,Walkway & steps,Lost,6190.00,0.00,0,0.00,
+2026-05-24,Main St #295 (res.),Residential,Paver patio,Lost,17320.00,0.00,0,0.00,
+2026-05-24,Park St #257 (res.),Residential,Walkway & steps,Won,5110.00,5110.00,55.1,1755.39,Yes
+2026-05-25,Ridge St #251 (res.),Residential,Retaining wall,Lost,16140.00,0.00,0,0.00,
+2026-05-26,Orchard St #261 (res.),Residential,Walkway & steps,Lost,3160.00,0.00,0,0.00,
+2026-06-01,Ridge St #251 (res.),Residential,Paver patio,Lost,23930.00,0.00,0,0.00,
+2026-06-06,Park St #297 (res.),Residential,Paver patio,Lost,14500.00,0.00,0,0.00,
+2026-06-07,Spring St #264 (res.),Residential,Paver patio,Lost,12310.00,0.00,0,0.00,
+2026-06-10,Church St #279 (res.),Residential,Paver patio,Won,9650.00,9650.00,121.8,4381.28,Yes
+2026-06-10,Meadow St #231 (res.),Residential,Walkway & steps,Lost,5630.00,0.00,0,0.00,
+2026-06-13,Ridge St #222 (res.),Residential,Walkway & steps,Lost,8060.00,0.00,0,0.00,
+2026-06-14,Hill St #250 (res.),Residential,Walkway & steps,Won,2840.00,2840.00,32.9,1047.29,Yes
+2026-06-15,Forest St #227 (res.),Residential,Paver patio,Lost,7780.00,0.00,0,0.00,
+2026-06-17,Mill St #293 (res.),Residential,Paver patio,Won,23590.00,23590.00,257.5,10687.82,Yes
+2026-06-20,Hill St #203 (res.),Residential,Paver patio,Lost,10140.00,0.00,0,0.00,
+2026-06-20,Hill St #210 (res.),Residential,Driveway apron & curbing,Lost,6820.00,0.00,0,0.00,
+2026-06-27,Meadow St #223 (res.),Residential,Fire pit / outdoor kitchen,Lost,7830.00,0.00,0,0.00,
+2026-06-27,Mill St #218 (res.),Residential,Walkway & steps,Lost,8330.00,0.00,0,0.00,
+2026-06-27,Orchard St #291 (res.),Residential,Walkway & steps,Lost,3250.00,0.00,0,0.00,
+2026-06-27,Ridge St #303 (res.),Residential,Walkway & steps,Lost,3280.00,0.00,0,0.00,
+2026-07-02,Park St #320 (res.),Residential,Walkway & steps,Lost,7770.00,0.00,0,0.00,
+2026-07-03,Hill St #241 (res.),Residential,Paver patio,Won,8460.00,8460.00,91.5,3477.59,Yes
+2026-07-04,Park St #257 (res.),Residential,Fire pit / outdoor kitchen,Lost,17450.00,0.00,0,0.00,
+2026-07-05,Mill St #234 (res.),Residential,Retaining wall,Lost,14090.00,0.00,0,0.00,
+2026-07-07,Hill St #311 (res.),Residential,Paver patio,Lost,23480.00,0.00,0,0.00,
+2026-07-10,Summer St #229 (res.),Residential,Fire pit / outdoor kitchen,Lost,12270.00,0.00,0,0.00,
+2026-07-12,Spring St #205 (res.),Residential,Paver patio,Lost,6380.00,0.00,0,0.00,
+2026-07-14,Orchard St #265 (res.),Residential,Retaining wall,Lost,4130.00,0.00,0,0.00,
+2026-07-15,Mill St #234 (res.),Residential,Walkway & steps,Won,5040.00,5040.00,53.5,2015.76,Yes
+2026-07-15,Ridge St #240 (res.),Residential,Fire pit / outdoor kitchen,Won,14730.00,14730.00,160.1,7815.80,Yes
+2026-07-15,Summer St #211 (res.),Residential,Paver patio,Lost,15340.00,0.00,0,0.00,
+2026-07-18,Church St #313 (res.),Residential,Paver patio,Lost,15050.00,0.00,0,0.00,
+2026-07-21,Meadow St #287 (res.),Residential,Paver patio,Lost,11680.00,0.00,0,0.00,
+2026-07-22,Lake St #208 (res.),Residential,Walkway & steps,Won,2560.00,2560.00,25.9,773.53,Yes
+2026-07-24,Park St #320 (res.),Residential,Paver patio,Lost,19230.00,0.00,0,0.00,
+2026-07-25,Park St #318 (res.),Residential,Paver patio,Lost,14750.00,0.00,0,0.00,
+2026-07-26,Mill St #214 (res.),Residential,Retaining wall,Lost,4630.00,0.00,0,0.00,
+2026-07-26,Mill St #267 (res.),Residential,Fire pit / outdoor kitchen,Won,4910.00,4910.00,40.2,2021.71,Yes
+2026-07-28,Park St #282 (res.),Residential,Retaining wall,Won,9680.00,9680.00,98.5,4086.22,Yes
+2026-08-01,Summer St #252 (res.),Residential,Paver patio,Won,14190.00,14190.00,174.8,5561.05,Yes
+2026-08-03,Ridge St #240 (res.),Residential,Fire pit / outdoor kitchen,Won,22810.00,22810.00,167.1,12130.95,Yes
+2026-08-03,Summer St #317 (res.),Residential,Walkway & steps,Lost,6900.00,0.00,0,0.00,
+2026-08-04,Spring St #219 (res.),Residential,Paver patio,Won,9840.00,9840.00,119.0,3988.71,Yes
+2026-08-08,Church St #263 (res.),Residential,Fire pit / outdoor kitchen,Lost,22250.00,0.00,0,0.00,
+2026-08-08,Ridge St #251 (res.),Residential,Driveway apron & curbing,Lost,11740.00,0.00,0,0.00,
+2026-08-09,Mill St #271 (res.),Residential,Walkway & steps,Won,6010.00,6010.00,72.6,2411.10,Yes
+2026-08-10,Spring St #309 (res.),Residential,Retaining wall,Lost,26620.00,0.00,0,0.00,
+2026-08-12,Ridge St #280 (res.),Residential,Driveway apron & curbing,Lost,11170.00,0.00,0,0.00,
+2026-08-13,Ridge St #304 (res.),Residential,Fire pit / outdoor kitchen,Lost,27220.00,0.00,0,0.00,
+2026-08-14,Ridge St #232 (res.),Residential,Fire pit / outdoor kitchen,Lost,21660.00,0.00,0,0.00,
+2026-08-15,Lake St #307 (res.),Residential,Paver patio,Lost,6570.00,0.00,0,0.00,
+2026-08-16,Mill St #218 (res.),Residential,Paver patio,Won,21600.00,21600.00,207.7,10595.63,Yes
+2026-08-16,Mill St #293 (res.),Residential,Fire pit / outdoor kitchen,Lost,5280.00,0.00,0,0.00,
+2026-08-18,Hill St #306 (res.),Residential,Walkway & steps,Won,8490.00,8490.00,97.4,2626.68,Yes
+2026-08-18,Park St #285 (res.),Residential,Walkway & steps,Won,7160.00,7160.00,72.0,2345.01,Yes
+2026-08-20,Harbor Condo Trust,Commercial,Paver patio,Lost,13080.00,0.00,0,0.00,
+2026-08-21,Hill St #254 (res.),Residential,Walkway & steps,Lost,4870.00,0.00,0,0.00,
+2026-08-22,Forest St #227 (res.),Residential,Fire pit / outdoor kitchen,Lost,13040.00,0.00,0,0.00,
+2026-08-22,Lake St #208 (res.),Residential,Retaining wall,Lost,7500.00,0.00,0,0.00,
+2026-08-22,Ridge St #275 (res.),Residential,Paver patio,Won,6220.00,6220.00,58.2,2326.22,Yes
+2026-08-24,Main St #242 (res.),Residential,Driveway apron & curbing,Won,9640.00,9640.00,75.0,3793.28,Yes
+2026-08-25,Forest St #314 (res.),Residential,Driveway apron & curbing,Lost,11950.00,0.00,0,0.00,
+2026-08-25,Ridge St #232 (res.),Residential,Walkway & steps,Lost,5760.00,0.00,0,0.00,
+2026-08-26,Park St #273 (res.),Residential,Fire pit / outdoor kitchen,Lost,12520.00,0.00,0,0.00,
+2026-08-26,Spring St #309 (res.),Residential,Walkway & steps,Won,4830.00,4830.00,61.5,1771.16,Yes
+2026-08-28,Park St #270 (res.),Residential,Retaining wall,Lost,17630.00,0.00,0,0.00,
+2026-09-01,Hill St #254 (res.),Residential,Chimney & brick repair,Lost,1900.00,0.00,0,0.00,
+2026-09-02,Orchard St #294 (res.),Residential,Chimney & brick repair,Lost,1450.00,0.00,0,0.00,
+2026-09-03,Summer St #229 (res.),Residential,Walkway & steps,Lost,5290.00,0.00,0,0.00,
+2026-09-04,Park St #282 (res.),Residential,Retaining wall,Lost,23710.00,0.00,0,0.00,
+2026-09-06,Hill St #241 (res.),Residential,Retaining wall,Won,27160.00,27160.00,301.8,9974.13,Yes
+2026-09-11,Orchard St #256 (res.),Residential,Driveway apron & curbing,Won,6490.00,6490.00,56.6,2785.04,Yes
+2026-09-13,Church St #278 (res.),Residential,Paver patio,Won,7410.00,7410.00,69.9,3203.46,Yes
+2026-09-13,Mill St #267 (res.),Residential,Driveway apron & curbing,Won,3750.00,3750.00,33.0,1465.96,Yes
+2026-09-13,St. Mark Parish,Commercial,Retaining wall,Lost,8290.00,0.00,0,0.00,
+2026-09-15,Spring St #209 (res.),Residential,Chimney & brick repair,Lost,2850.00,0.00,0,0.00,
+2026-09-16,Forest St #227 (res.),Residential,Walkway & steps,Lost,4700.00,0.00,0,0.00,
+2026-09-19,Mill St #298 (res.),Residential,Driveway apron & curbing,Won,2660.00,2660.00,19.7,1077.35,Yes
+2026-09-21,Church St #247 (res.),Residential,Fire pit / outdoor kitchen,Lost,20900.00,0.00,0,0.00,
+2026-09-21,Hill St #305 (res.),Residential,Chimney & brick repair,Lost,3940.00,0.00,0,0.00,
+2026-09-23,Hill St #254 (res.),Residential,Paver patio,Lost,20830.00,0.00,0,0.00,
+2026-09-23,Mill St #218 (res.),Residential,Paver patio,Lost,16620.00,0.00,0,0.00,
+2026-09-24,Mill St #302 (res.),Residential,Paver patio,Won,23340.00,23340.00,218.0,9956.19,Yes
+2026-09-25,Park St #224 (res.),Residential,Walkway & steps,Lost,5140.00,0.00,0,0.00,
+2026-10-01,Mill St #253 (res.),Residential,Retaining wall,Lost,25450.00,0.00,0,0.00,
+2026-10-05,Mill St #286 (res.),Residential,Driveway apron & curbing,Lost,10550.00,0.00,0,0.00,
+2026-10-05,Spring St #312 (res.),Residential,Chimney & brick repair,Won,5420.00,5420.00,79.7,1040.79,Yes
+2026-10-07,Spring St #202 (res.),Residential,Retaining wall,Won,20480.00,20480.00,180.2,8132.89,Yes
+2026-10-09,Spring St #264 (res.),Residential,Retaining wall,Lost,7300.00,0.00,0,0.00,
+2026-10-12,Brookside HOA,Commercial,Paver patio,Lost,9560.00,0.00,0,0.00,
+2026-10-12,Northgate Plaza,Commercial,Driveway apron & curbing,Won,7860.00,7860.00,62.5,3528.33,Yes
+2026-10-14,Granite Property Group,Commercial,Driveway apron & curbing,Lost,7880.00,0.00,0,0.00,
+2026-10-14,Granite Property Group,Commercial,Paver patio,Lost,21540.00,0.00,0,0.00,
+2026-10-15,Meadow St #212 (res.),Residential,Chimney & brick repair,Lost,1380.00,0.00,0,0.00,
+2026-10-18,Harbor Condo Trust,Commercial,Retaining wall,Lost,9220.00,0.00,0,0.00,
+2026-10-19,Orchard St #265 (res.),Residential,Walkway & steps,Won,6300.00,6300.00,82.2,2089.97,No
+2026-10-20,Park St #320 (res.),Residential,Chimney & brick repair,Won,5500.00,5500.00,85.2,924.96,Yes
+2026-10-21,Granite Property Group,Commercial,Paver patio,Lost,9840.00,0.00,0,0.00,
+2026-10-22,Northgate Plaza,Commercial,Driveway apron & curbing,Lost,11610.00,0.00,0,0.00,
+2026-10-25,Harbor Condo Trust,Commercial,Paver patio,Lost,12920.00,0.00,0,0.00,
+2026-10-27,Ridge St #266 (res.),Residential,Chimney & brick repair,Won,1590.00,1590.00,18.7,312.52,Yes
+2026-11-03,Spring St #209 (res.),Residential,Retaining wall,Lost,28200.00,0.00,0,0.00,
+2026-11-04,Church St #207 (res.),Residential,Walkway & steps,Won,4820.00,4820.00,55.2,1516.48,No
+2026-11-05,Brookside HOA,Commercial,Retaining wall,Lost,17470.00,0.00,0,0.00,
+2026-11-05,Hill St #215 (res.),Residential,Retaining wall,Lost,9300.00,0.00,0,0.00,
+2026-11-07,Forest St #301 (res.),Residential,Chimney & brick repair,Won,2470.00,2470.00,36.0,417.42,Yes
+2026-11-10,Spring St #202 (res.),Residential,Walkway & steps,Won,2990.00,2990.00,37.8,919.45,No
+2026-11-16,Church St #289 (res.),Residential,Retaining wall,Won,6240.00,6240.00,57.2,2758.32,Yes
+2026-11-17,Hill St #225 (res.),Residential,Retaining wall,Open quote,14910.00,0.00,0,0.00,
+2026-11-21,Orchard St #216 (res.),Residential,Walkway & steps,Open quote,7450.00,0.00,0,0.00,
+2026-11-24,Church St #310 (res.),Residential,Retaining wall,Open quote,17270.00,0.00,0,0.00,
+2026-11-26,Mill St #271 (res.),Residential,Walkway & steps,Open quote,6380.00,0.00,0,0.00,
+2026-12-07,Mill St #253 (res.),Residential,Chimney & brick repair,Won,3800.00,3800.00,47.7,655.79,No
+2026-12-13,Oakview Office Park,Commercial,Chimney & brick repair,Open quote,4560.00,0.00,0,0.00,
+2026-12-20,Park St #257 (res.),Residential,Chimney & brick repair,Open quote,1850.00,0.00,0,0.00,
+2026-12-26,Hill St #254 (res.),Residential,Chimney & brick repair,Open quote,4250.00,0.00,0,0.00,

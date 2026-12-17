@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs spreadsheet dashboard</title>
+<meta name="claude:search" content="A demo business dashboard that turns a small service company's jobs spreadsheet into revenue, profit by service, quote win rate and an unpaid-invoice chase list. Opens on clearly labeled sample data for a made-up landscaping company or hardscape and masonry company, and anyone can load their own CSV, which stays in the browser. Also shows real Census County Business Patterns counts of similar businesses by state. Like a QuickBooks or Power BI report for a small contractor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5b5b57,#a8a8a3);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#efefec,#232322);--y:#ffe600;--line:light-dark(#111,#ececea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 10px;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:14px;gap:4px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0;padding:0 12px}
+input[type=number]{width:120px}
+button,.file{cursor:pointer;font-weight:600}
+button:hover,.file:hover{background:var(--con)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.file{display:inline-flex;align-items:center;border:1.5px solid var(--line);padding:0 14px;min-height:44px;color:var(--ink);font-size:16px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.hl{background:var(--y);color:#111;padding:0 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-top:22px}
+.k{padding:16px 16px 18px 0}
+.k+.k{border-left:1px solid var(--con);padding-left:16px}
+.k b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.1}
+.k span{font-size:14px;color:var(--mute)}
+.k.alert b{background:var(--y);color:#111;width:fit-content;padding:0 6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.k+.k{border-left:0;padding-left:0}.k{border-bottom:1px solid var(--con)}}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:240px;border-bottom:2px solid var(--line);margin-top:18px}
+.mo{display:flex;flex-direction:column;justify-content:end;height:100%;position:relative}
+.mo i{display:block;background:var(--con)}
+.mo i.gp{background:var(--line)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.mo em{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.key{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--con)}
+.key i.gp{background:var(--line)}
+.svc{display:grid;gap:14px;margin-top:16px}
+.row .nm{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.row .nm b{font-weight:600}
+.bar{height:16px;background:var(--con2);margin-top:4px}
+.bar i{display:block;height:100%;background:var(--line)}
+.row.best .bar i{background:var(--y);outline:1.5px solid var(--line)}
+.con{background:var(--con)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid light-dark(#bdbdb8,#3a3a37);padding:8px 10px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+.mkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:18px;border-top:2px solid var(--line)}
+.mkt div{padding:14px 16px 14px 0}
+.mkt b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.1}
+details{border-top:2px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+code{background:var(--con2);padding:1px 4px;overflow-wrap:anywhere}
+.msg{min-height:1.4em;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.months{height:180px}.mo em{display:none}.mlab span:nth-child(even){visibility:hidden}}
+@media(prefers-reduced-motion:no-preference){.bar i,.mo i{transition:height .3s,width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+<div class="in">
+<div class="top">
+<div>
+<h1 id="head">Your jobs spreadsheet, turned into a monthly dashboard</h1>
+<p class="small mute" id="srcline"></p>
+</div>
+<div class="ctl">
+<label for="samp">Sample business<select id="samp"><option value="land">Landscaping company</option><option value="hard">Hardscape &amp; masonry company</option></select></label>
+<label for="rate">Crew cost per hour ($)<input id="rate" type="number" min="0" step="1" value="32"></label>
+<label class="file" for="up">Load your CSV<input id="up" type="file" accept=".csv,text/csv"></label>
+<button id="reset" type="button">Back to sample</button>
+</div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<div class="kpis" id="kpis"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="in grid">
+<div>
+<h2>Revenue and gross profit by month</h2>
+<p class="small mute">Gross profit is revenue minus crew hours times the crew cost above, minus materials.</p>
+<div class="months" id="months"></div>
+<div class="mlab" id="mlab"></div>
+<div class="key"><span><i></i>Revenue</span><span><i class="gp"></i>Gross profit</span></div>
+</div>
+<div>
+<h2>Gross profit per crew hour</h2>
+<p class="small mute">Which work actually pays for the crew's time.</p>
+<div class="svc" id="svc"></div>
+</div>
+</div>
+</section>
+
+<section class="band con">
+<div class="in grid">
+<div>
+<h2 id="arhead">Unpaid invoices to chase</h2>
+<p class="small mute">Won jobs marked unpaid, oldest first.</p>
+<div class="scroll"><table class="stack" id="ar"><thead><tr><th>Job date</th><th>Customer</th><th>Service</th><th class="n">Amount</th><th class="n">Days</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" id="armore" style="margin-top:8px"></p>
+</div>
+<div>
+<h2>Top customers</h2>
+<p class="small mute">By revenue from won jobs.</p>
+<div class="scroll"><table id="top"><thead><tr><th>Customer</th><th class="n">Jobs</th><th class="n">Revenue</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2 id="mkthead">Your local market</h2>
+<p class="small mute">Real public data: U.S. Census Bureau, County Business Patterns 2023, businesses with paid employees. Change since 2022 compares the same series.</p>
+<div class="ctl" style="margin-top:12px">
+<label for="trade">Trade<select id="trade"></select></label>
+<label for="state">State<select id="state"></select></label>
+</div>
+<div class="mkt" id="mkt"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="in">
+<details id="how">
+<summary>Use your own spreadsheet</summary>
+<p>Save your jobs sheet as CSV with these column names (any order). The file is read in this browser only and is not uploaded anywhere.</p>
+<p><code>date, customer, customer_type, service, status, quote_amount, revenue, labor_hours, materials_cost, paid</code></p>
+<p class="small mute"><code>date</code> as YYYY-MM-DD. <code>status</code> is Won, Lost or Open quote. <code>paid</code> is Yes or No for won jobs. Or paste rows below.</p>
+<textarea id="paste" aria-label="Paste CSV rows"></textarea>
+<div class="ctl" style="margin-top:10px"><button id="use" type="button">Use pasted rows</button><button id="copy" type="button">Copy blank template</button></div>
+</details>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="in small mute">Demo built by Matt Stephens, Lynnfield MA · mattstephens.data@gmail.com · Sample business data is made up; market figures are from the U.S. Census Bureau.</div></footer>
+<script id="sample-land" type="text/csv">date,customer,customer_type,service,status,quote_amount,revenue,labor_hours,materials_cost,paid
+2026-01-01,Lake St #135 (res.),Residential,Snow removal,Won,200.00,200.00,3.9,10.76,Yes
+2026-01-06,Dogwood Property Group,Commercial,Snow removal,Lost,480.00,0.00,0,0.00,
+2026-01-06,Dogwood Property Group,Commercial,Snow removal,Won,780.00,780.00,2.3,39.67,No
+2026-01-06,Spring St #143 (res.),Residential,Snow removal,Won,150.00,150.00,2.8,6.79,Yes
+2026-01-07,Birch Property Group,Commercial,Snow removal,Won,350.00,350.00,1.6,15.06,Yes
+2026-01-07,Riverside Dental,Commercial,Snow removal,Won,700.00,700.00,4.7,39.20,Yes
+2026-01-10,Fir Property Group,Commercial,Snow removal,Won,620.00,620.00,6.3,26.26,Yes
+2026-01-11,Riverside Dental,Commercial,Snow removal,Lost,680.00,0.00,0,0.00,
+2026-01-12,Alder Property Group,Commercial,Snow removal,Won,660.00,660.00,2.5,34.39,Yes
+2026-01-12,Birch Property Group,Commercial,Snow removal,Lost,700.00,0.00,0,0.00,
+2026-01-12,Birch Property Group,Commercial,Snow removal,Won,720.00,720.00,2.3,32.43,Yes
+2026-01-13,Hazel Property Group,Commercial,Snow removal,Won,160.00,160.00,4.2,9.23,Yes
+2026-01-15,Elm Property Group,Commercial,Snow removal,Won,170.00,170.00,3.2,7.70,Yes
+2026-01-15,Hazel Property Group,Commercial,Snow removal,Won,360.00,360.00,2.5,20.01,Yes
+2026-01-15,Riverside Dental,Commercial,Snow removal,Won,190.00,190.00,5.3,8.09,Yes
+2026-01-17,Northgate Plaza,Commercial,Snow removal,Won,580.00,580.00,5.9,32.25,Yes
+2026-01-17,Orchard St #142 (res.),Residential,Snow removal,Won,400.00,400.00,1.8,18.93,Yes
+2026-01-19,Summit Office Park,Commercial,Snow removal,Won,330.00,330.00,4.5,17.03,Yes
+2026-01-21,Northgate Plaza,Commercial,Snow removal,Won,680.00,680.00,3.5,36.29,No
+2026-01-25,Main St #160 (res.),Residential,Snow removal,Won,250.00,250.00,3.0,13.82,Yes
+2026-01-26,Fir Property Group,Commercial,Snow removal,Won,780.00,780.00,2.7,34.74,Yes
+2026-01-26,Gum Property Group,Commercial,Snow removal,Won,390.00,390.00,4.6,16.09,Yes
+2026-01-27,Church St #118 (res.),Residential,Snow removal,Won,240.00,240.00,1.2,12.97,Yes
+2026-01-28,Grace Community Church,Commercial,Snow removal,Won,400.00,400.00,5.8,23.66,Yes
+2026-01-28,Park St #116 (res.),Residential,Snow removal,Won,380.00,380.00,1.7,19.13,Yes
+2026-02-01,Lakeview HOA,Commercial,Snow removal,Won,290.00,290.00,2.7,13.13,Yes
+2026-02-02,Church St #118 (res.),Residential,Snow removal,Won,80.00,80.00,2.4,3.24,Yes
+2026-02-02,Spring St #134 (res.),Residential,Snow removal,Won,270.00,270.00,3.3,15.57,Yes
+2026-02-03,Park St #103 (res.),Residential,Snow removal,Won,410.00,410.00,3.3,23.12,Yes
+2026-02-03,Riverside Dental,Commercial,Snow removal,Won,790.00,790.00,2.6,35.98,Yes
+2026-02-04,Lakeview HOA,Commercial,Snow removal,Lost,270.00,0.00,0,0.00,
+2026-02-06,Juniper Property Group,Commercial,Snow removal,Won,390.00,390.00,3.3,16.32,Yes
+2026-02-08,Dogwood Property Group,Commercial,Snow removal,Lost,580.00,0.00,0,0.00,
+2026-02-09,Dogwood Property Group,Commercial,Snow removal,Won,700.00,700.00,2.2,34.19,Yes
+2026-02-11,Hazel Property Group,Commercial,Snow removal,Won,600.00,600.00,4.1,27.55,Yes
+2026-02-11,Ridge St #104 (res.),Residential,Snow removal,Won,370.00,370.00,3.7,16.79,Yes
+2026-02-13,Birch Property Group,Commercial,Snow removal,Won,620.00,620.00,2.2,26.67,Yes
+2026-02-14,Alder Property Group,Commercial,Snow removal,Won,750.00,750.00,3.8,38.75,Yes
+2026-02-14,Juniper Property Group,Commercial,Snow removal,Won,200.00,200.00,4.1,11.49,Yes
+2026-02-15,Mill St #107 (res.),Residential,Snow removal,Won,220.00,220.00,4.0,12.46,Yes
+2026-02-16,Gum Property Group,Commercial,Snow removal,Won,660.00,660.00,5.4,39.23,Yes
+2026-02-17,Cedar Property Group,Commercial,Snow removal,Lost,410.00,0.00,0,0.00,
+2026-02-20,Mill St #152 (res.),Residential,Snow removal,Won,120.00,120.00,2.9,5.09,Yes
+2026-02-22,Cedar Property Group,Commercial,Snow removal,Won,490.00,490.00,1.7,29.11,Yes
+2026-02-22,Church St #125 (res.),Residential,Snow removal,Lost,370.00,0.00,0,0.00,
+2026-02-25,Meadow St #146 (res.),Residential,Snow removal,Won,310.00,310.00,1.8,13.25,Yes
+2026-02-26,Dogwood Property Group,Commercial,Snow removal,Lost,600.00,0.00,0,0.00,
+2026-02-26,Riverside Dental,Commercial,Snow removal,Lost,690.00,0.00,0,0.00,
+2026-02-27,Alder Property Group,Commercial,Snow removal,Won,280.00,280.00,2.8,14.48,Yes
+2026-02-28,Summit Office Park,Commercial,Snow removal,Won,770.00,770.00,4.2,38.73,Yes
+2026-03-01,Church St #148 (res.),Residential,Spring cleanup,Won,600.00,600.00,4.4,63.97,Yes
+2026-03-01,Orchard St #136 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-03-01,Ridge St #133 (res.),Residential,Spring cleanup,Won,460.00,460.00,7.8,54.00,Yes
+2026-03-02,Elm Property Group,Commercial,Snow removal,Won,320.00,320.00,4.4,16.19,Yes
+2026-03-03,Birch Property Group,Commercial,Snow removal,Won,630.00,630.00,5.5,35.86,Yes
+2026-03-03,Summit Office Park,Commercial,Snow removal,Won,520.00,520.00,3.7,23.66,Yes
+2026-03-04,Orchard St #142 (res.),Residential,Spring cleanup,Won,410.00,410.00,10.7,39.25,Yes
+2026-03-06,Church St #112 (res.),Residential,Spring cleanup,Won,310.00,310.00,6.4,34.22,Yes
+2026-03-07,Mill St #150 (res.),Residential,Snow removal,Won,60.00,60.00,1.3,2.88,Yes
+2026-03-09,Elm Property Group,Commercial,Snow removal,Won,360.00,360.00,6.3,16.73,Yes
+2026-03-09,Grace Community Church,Commercial,Snow removal,Won,320.00,320.00,1.7,13.19,Yes
+2026-03-10,Church St #112 (res.),Residential,Snow removal,Won,60.00,60.00,2.4,3.00,Yes
+2026-03-10,Lake St #144 (res.),Residential,Spring cleanup,Won,300.00,300.00,4.1,27.01,Yes
+2026-03-11,Birch Property Group,Commercial,Snow removal,Won,770.00,770.00,1.7,42.19,Yes
+2026-03-12,Meadow St #153 (res.),Residential,Snow removal,Won,310.00,310.00,1.3,14.66,Yes
+2026-03-13,Juniper Property Group,Commercial,Snow removal,Won,140.00,140.00,4.2,6.28,Yes
+2026-03-13,Main St #160 (res.),Residential,Snow removal,Won,140.00,140.00,1.4,7.07,Yes
+2026-03-13,Northgate Plaza,Commercial,Snow removal,Won,790.00,790.00,4.9,32.31,Yes
+2026-03-15,Grace Community Church,Commercial,Snow removal,Lost,760.00,0.00,0,0.00,
+2026-03-15,Juniper Property Group,Commercial,Snow removal,Lost,250.00,0.00,0,0.00,
+2026-03-16,Hazel Property Group,Commercial,Snow removal,Won,380.00,380.00,6.2,20.38,Yes
+2026-03-16,Park St #130 (res.),Residential,Snow removal,Won,90.00,90.00,4.0,5.39,Yes
+2026-03-17,Grace Community Church,Commercial,Snow removal,Won,600.00,600.00,6.0,33.03,Yes
+2026-03-17,Mill St #114 (res.),Residential,Spring cleanup,Won,640.00,640.00,10.7,69.29,Yes
+2026-03-20,Spring St #134 (res.),Residential,Spring cleanup,Lost,530.00,0.00,0,0.00,
+2026-03-21,Meadow St #123 (res.),Residential,Spring cleanup,Lost,640.00,0.00,0,0.00,
+2026-03-22,Lakeview HOA,Commercial,Snow removal,Won,730.00,730.00,3.2,43.58,Yes
+2026-03-22,Mill St #114 (res.),Residential,Snow removal,Won,320.00,320.00,2.5,15.77,Yes
+2026-03-22,Park St #103 (res.),Residential,Snow removal,Won,300.00,300.00,1.2,12.88,Yes
+2026-03-23,Grace Community Church,Commercial,Snow removal,Won,560.00,560.00,1.8,29.54,Yes
+2026-03-24,Cedar Property Group,Commercial,Snow removal,Lost,140.00,0.00,0,0.00,
+2026-03-24,Meadow St #123 (res.),Residential,Snow removal,Won,210.00,210.00,2.0,9.76,Yes
+2026-03-25,Church St #148 (res.),Residential,Snow removal,Won,310.00,310.00,3.5,12.88,Yes
+2026-03-27,Summit Office Park,Commercial,Snow removal,Lost,590.00,0.00,0,0.00,
+2026-04-01,Northgate Plaza,Commercial,Weekly mowing,Won,117.00,117.00,2.2,4.12,Yes
+2026-04-01,Park St #115 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.5,3.46,Yes
+2026-04-01,Park St #116 (res.),Residential,Weekly mowing,Won,86.00,86.00,0.8,2.80,Yes
+2026-04-01,Spring St #139 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.8,3.00,Yes
+2026-04-02,Meadow St #146 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.0,2.95,Yes
+2026-04-02,Mill St #117 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.7,2.12,Yes
+2026-04-03,Alder Property Group,Commercial,Weekly mowing,Won,104.00,104.00,2.7,3.89,Yes
+2026-04-03,Fir Property Group,Commercial,Weekly mowing,Won,98.00,98.00,2.1,3.87,Yes
+2026-04-03,Hill St #157 (res.),Residential,Weekly mowing,Lost,51.00,0.00,0,0.00,
+2026-04-03,Meadow St #126 (res.),Residential,Weekly mowing,Won,83.00,83.00,0.9,2.70,Yes
+2026-04-03,Ridge St #127 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.2,2.50,Yes
+2026-04-04,Main St #149 (res.),Residential,Spring cleanup,Lost,570.00,0.00,0,0.00,
+2026-04-04,Mill St #119 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.2,2.63,Yes
+2026-04-04,Spring St #143 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.0,2.14,Yes
+2026-04-05,Mill St #124 (res.),Residential,Mulch & beds,Won,450.00,450.00,11.6,128.57,Yes
+2026-04-05,Orchard St #136 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.2,2.14,Yes
+2026-04-06,Meadow St #153 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.2,2.22,Yes
+2026-04-06,Park St #103 (res.),Residential,Spring cleanup,Won,390.00,390.00,7.1,33.12,Yes
+2026-04-07,Church St #112 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.7,2.35,Yes
+2026-04-07,Fir Property Group,Commercial,Weekly mowing,Won,127.00,127.00,2.2,5.64,Yes
+2026-04-07,Hill St #157 (res.),Residential,Mulch & beds,Lost,870.00,0.00,0,0.00,
+2026-04-07,Mill St #150 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.2,2.82,Yes
+2026-04-07,Ridge St #154 (res.),Residential,Spring cleanup,Lost,630.00,0.00,0,0.00,
+2026-04-08,Orchard St #142 (res.),Residential,Weekly mowing,Lost,67.00,0.00,0,0.00,
+2026-04-08,Ridge St #127 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.8,3.20,Yes
+2026-04-08,Summit Office Park,Commercial,Spring cleanup,Won,1090.00,1090.00,13.6,120.23,Yes
+2026-04-09,Spring St #158 (res.),Residential,Mulch & beds,Lost,990.00,0.00,0,0.00,
+2026-04-10,Ridge St #113 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.6,2.09,Yes
+2026-04-11,Hazel Property Group,Commercial,Weekly mowing,Won,119.00,119.00,1.7,4.14,Yes
+2026-04-11,Mill St #117 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.90,Yes
+2026-04-11,Mill St #117 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.0,4.27,Yes
+2026-04-12,Mill St #119 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.4,2.58,Yes
+2026-04-12,Spring St #111 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.3,2.43,Yes
+2026-04-13,Spring St #134 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.24,Yes
+2026-04-14,Elm Property Group,Commercial,Weekly mowing,Won,148.00,148.00,1.9,4.78,Yes
+2026-04-14,Park St #116 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-04-14,Spring St #158 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.6,3.37,Yes
+2026-04-15,Church St #112 (res.),Residential,Spring cleanup,Won,230.00,230.00,7.9,20.56,Yes
+2026-04-15,Mill St #107 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.8,1.89,Yes
+2026-04-15,Park St #121 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.75,Yes
+2026-04-15,Ridge St #133 (res.),Residential,Mulch & beds,Won,1360.00,1360.00,12.7,498.06,Yes
+2026-04-16,Church St #132 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.5,2.44,Yes
+2026-04-16,Lake St #135 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.2,4.22,Yes
+2026-04-16,Meadow St #126 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.3,3.63,Yes
+2026-04-16,Mill St #105 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.5,2.24,Yes
+2026-04-16,Park St #130 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.1,3.62,Yes
+2026-04-16,Spring St #139 (res.),Residential,Spring cleanup,Won,620.00,620.00,11.2,64.98,Yes
+2026-04-17,Main St #149 (res.),Residential,Mulch & beds,Won,880.00,880.00,17.4,263.18,Yes
+2026-04-17,Mill St #150 (res.),Residential,Weekly mowing,Lost,64.00,0.00,0,0.00,
+2026-04-18,Ridge St #131 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.1,2.89,Yes
+2026-04-18,Spring St #111 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.8,2.77,Yes
+2026-04-18,Spring St #111 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.8,3.41,Yes
+2026-04-19,Cedar Property Group,Commercial,Weekly mowing,Won,143.00,143.00,2.5,6.52,Yes
+2026-04-19,Mill St #117 (res.),Residential,Weekly mowing,Won,56.00,56.00,0.8,2.06,Yes
+2026-04-20,Church St #112 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.7,2.96,Yes
+2026-04-20,Church St #148 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.1,2.60,Yes
+2026-04-20,Meadow St #126 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.4,1.86,Yes
+2026-04-21,Main St #160 (res.),Residential,Mulch & beds,Lost,1120.00,0.00,0,0.00,
+2026-04-21,Meadow St #141 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.9,2.47,Yes
+2026-04-21,Mill St #114 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.4,2.75,Yes
+2026-04-21,Orchard St #142 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.5,1.93,Yes
+2026-04-21,Park St #103 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.6,2.27,Yes
+2026-04-22,Spring St #106 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.7,2.07,Yes
+2026-04-23,Meadow St #126 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.1,2.27,Yes
+2026-04-24,Birch Property Group,Commercial,Weekly mowing,Lost,99.00,0.00,0,0.00,
+2026-04-24,Mill St #124 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.9,3.13,Yes
+2026-04-24,Mill St #140 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.1,2.72,Yes
+2026-04-25,Meadow St #153 (res.),Residential,Mulch & beds,Won,830.00,830.00,11.2,244.84,Yes
+2026-04-25,Mill St #152 (res.),Residential,Weekly mowing,Won,77.00,77.00,0.8,2.75,Yes
+2026-04-25,Park St #116 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.2,2.72,Yes
+2026-04-26,Ridge St #113 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.53,Yes
+2026-04-26,Spring St #151 (res.),Residential,Mulch & beds,Won,1110.00,1110.00,15.8,405.66,Yes
+2026-04-27,Church St #125 (res.),Residential,Spring cleanup,Won,480.00,480.00,9.0,44.28,Yes
+2026-04-27,Lake St #144 (res.),Residential,Weekly mowing,Won,64.00,64.00,0.9,2.08,Yes
+2026-04-27,Northgate Plaza,Commercial,Spring cleanup,Won,1000.00,1000.00,11.6,113.85,Yes
+2026-04-27,Orchard St #142 (res.),Residential,Weekly mowing,Won,87.00,87.00,0.9,3.87,Yes
+2026-04-28,Alder Property Group,Commercial,Weekly mowing,Won,92.00,92.00,2.5,4.13,Yes
+2026-04-28,Mill St #140 (res.),Residential,Mulch & beds,Lost,1120.00,0.00,0,0.00,
+2026-05-01,Mill St #114 (res.),Residential,Mulch & beds,Lost,1350.00,0.00,0,0.00,
+2026-05-01,Park St #159 (res.),Residential,Spring cleanup,Lost,400.00,0.00,0,0.00,
+2026-05-01,Park St #159 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.4,3.73,Yes
+2026-05-02,Lake St #138 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.37,Yes
+2026-05-02,Mill St #114 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.4,2.96,Yes
+2026-05-02,Mill St #119 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.3,3.52,Yes
+2026-05-04,Lake St #135 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.4,1.97,Yes
+2026-05-04,Mill St #117 (res.),Residential,Mulch & beds,Lost,790.00,0.00,0,0.00,
+2026-05-04,Orchard St #136 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.2,3.14,Yes
+2026-05-04,Spring St #151 (res.),Residential,Weekly mowing,Lost,86.00,0.00,0,0.00,
+2026-05-05,Meadow St #126 (res.),Residential,Mulch & beds,Won,1180.00,1180.00,16.6,430.90,Yes
+2026-05-05,Meadow St #147 (res.),Residential,Weekly mowing,Won,60.00,60.00,0.9,2.79,Yes
+2026-05-05,Mill St #140 (res.),Residential,Weekly mowing,Won,78.00,78.00,0.8,2.94,Yes
+2026-05-06,Alder Property Group,Commercial,Weekly mowing,Won,87.00,87.00,1.6,3.01,Yes
+2026-05-06,Lake St #102 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.0,2.43,Yes
+2026-05-07,Park St #103 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.6,3.07,Yes
+2026-05-08,Church St #125 (res.),Residential,Spring cleanup,Lost,520.00,0.00,0,0.00,
+2026-05-08,Meadow St #141 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.1,2.63,Yes
+2026-05-08,Orchard St #142 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.1,2.20,Yes
+2026-05-08,Park St #103 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.4,2.00,Yes
+2026-05-08,Park St #130 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.79,Yes
+2026-05-08,Spring St #120 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.4,3.45,Yes
+2026-05-09,Church St #118 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.5,3.59,Yes
+2026-05-09,Church St #125 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.7,2.65,Yes
+2026-05-09,Church St #156 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.1,2.37,Yes
+2026-05-09,Grace Community Church,Commercial,Weekly mowing,Won,171.00,171.00,2.3,6.01,Yes
+2026-05-09,Lake St #138 (res.),Residential,Mulch & beds,Won,500.00,500.00,15.1,164.25,Yes
+2026-05-09,Main St #160 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.7,3.00,Yes
+2026-05-09,Park St #103 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.40,Yes
+2026-05-09,Summit Office Park,Commercial,Weekly mowing,Won,148.00,148.00,2.5,5.51,Yes
+2026-05-10,Meadow St #128 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.7,1.90,Yes
+2026-05-11,Cedar Property Group,Commercial,Weekly mowing,Won,152.00,152.00,2.5,4.98,Yes
+2026-05-11,Church St #125 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.5,3.84,Yes
+2026-05-12,Mill St #107 (res.),Residential,Spring cleanup,Lost,320.00,0.00,0,0.00,
+2026-05-12,Spring St #120 (res.),Residential,Mulch & beds,Won,1250.00,1250.00,15.8,508.52,Yes
+2026-05-12,Spring St #120 (res.),Residential,Mulch & beds,Won,690.00,690.00,13.1,201.45,Yes
+2026-05-14,Meadow St #126 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.1,3.14,Yes
+2026-05-14,Park St #130 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,2.35,Yes
+2026-05-14,Ridge St #113 (res.),Residential,Weekly mowing,Won,59.00,59.00,0.9,2.22,Yes
+2026-05-15,Meadow St #155 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.27,Yes
+2026-05-16,Ridge St #104 (res.),Residential,Hardscape / patio,Lost,8590.00,0.00,0,0.00,
+2026-05-16,Ridge St #154 (res.),Residential,Hardscape / patio,Lost,8390.00,0.00,0,0.00,
+2026-05-17,Church St #148 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.5,3.52,Yes
+2026-05-17,Lakeview HOA,Commercial,Spring cleanup,Won,1140.00,1140.00,8.5,133.58,Yes
+2026-05-18,Church St #125 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.7,3.20,Yes
+2026-05-18,Meadow St #146 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.3,2.82,Yes
+2026-05-18,Ridge St #154 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.8,3.40,Yes
+2026-05-19,Mill St #114 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.4,3.67,Yes
+2026-05-19,Ridge St #154 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.0,3.20,Yes
+2026-05-20,Cedar Property Group,Commercial,Weekly mowing,Won,93.00,93.00,1.7,3.20,Yes
+2026-05-20,Main St #149 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.4,3.03,Yes
+2026-05-20,Spring St #111 (res.),Residential,Weekly mowing,Lost,57.00,0.00,0,0.00,
+2026-05-21,Fir Property Group,Commercial,Weekly mowing,Won,135.00,135.00,2.2,5.44,Yes
+2026-05-21,Grace Community Church,Commercial,Weekly mowing,Won,153.00,153.00,2.9,6.31,Yes
+2026-05-21,Hill St #157 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.3,3.08,Yes
+2026-05-21,Main St #101 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.8,2.09,Yes
+2026-05-21,Orchard St #142 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.3,2.18,Yes
+2026-05-21,Ridge St #154 (res.),Residential,Spring cleanup,Lost,420.00,0.00,0,0.00,
+2026-05-21,Spring St #143 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.1,2.70,Yes
+2026-05-22,Church St #156 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.2,2.98,Yes
+2026-05-22,Main St #101 (res.),Residential,Spring cleanup,Lost,570.00,0.00,0,0.00,
+2026-05-23,Church St #132 (res.),Residential,Hardscape / patio,Lost,5230.00,0.00,0,0.00,
+2026-05-23,Mill St #107 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.2,2.91,Yes
+2026-05-23,Park St #103 (res.),Residential,Weekly mowing,Won,52.00,52.00,0.8,1.72,Yes
+2026-05-23,Spring St #111 (res.),Residential,Weekly mowing,Won,50.00,50.00,0.9,2.23,Yes
+2026-05-24,Hill St #157 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.1,2.99,Yes
+2026-05-24,Ridge St #127 (res.),Residential,Weekly mowing,Won,47.00,47.00,0.9,1.86,Yes
+2026-05-24,Ridge St #154 (res.),Residential,Hardscape / patio,Lost,6870.00,0.00,0,0.00,
+2026-05-25,Grace Community Church,Commercial,Weekly mowing,Won,170.00,170.00,1.4,6.19,Yes
+2026-05-25,Mill St #119 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.6,2.92,Yes
+2026-05-25,Park St #115 (res.),Residential,Weekly mowing,Won,54.00,54.00,0.8,2.44,Yes
+2026-05-25,Park St #121 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.3,3.04,Yes
+2026-05-25,Ridge St #154 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.8,3.31,Yes
+2026-05-26,Juniper Property Group,Commercial,Mulch & beds,Lost,2200.00,0.00,0,0.00,
+2026-05-26,Park St #130 (res.),Residential,Spring cleanup,Lost,650.00,0.00,0,0.00,
+2026-05-26,Ridge St #131 (res.),Residential,Spring cleanup,Lost,500.00,0.00,0,0.00,
+2026-05-26,Spring St #158 (res.),Residential,Mulch & beds,Lost,1290.00,0.00,0,0.00,
+2026-05-27,Church St #132 (res.),Residential,Mulch & beds,Won,1080.00,1080.00,14.6,368.71,Yes
+2026-05-27,Fir Property Group,Commercial,Spring cleanup,Lost,910.00,0.00,0,0.00,
+2026-05-28,Meadow St #147 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.4,3.22,Yes
+2026-05-28,Northgate Plaza,Commercial,Weekly mowing,Won,131.00,131.00,2.0,5.64,Yes
+2026-05-28,Spring St #134 (res.),Residential,Weekly mowing,Won,74.00,74.00,0.9,3.54,Yes
+2026-06-01,Lake St #135 (res.),Residential,Mulch & beds,Won,490.00,490.00,6.2,179.67,Yes
+2026-06-01,Main St #149 (res.),Residential,Mulch & beds,Lost,850.00,0.00,0,0.00,
+2026-06-01,Meadow St #153 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.5,2.38,Yes
+2026-06-01,Mill St #145 (res.),Residential,Hardscape / patio,Won,11260.00,11260.00,107.0,4988.05,Yes
+2026-06-02,Church St #148 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.5,2.70,Yes
+2026-06-02,Elm Property Group,Commercial,Weekly mowing,Won,113.00,113.00,1.8,5.40,Yes
+2026-06-02,Park St #159 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,3.08,Yes
+2026-06-04,Park St #103 (res.),Residential,Hardscape / patio,Lost,6370.00,0.00,0,0.00,
+2026-06-04,Ridge St #113 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.1,3.37,Yes
+2026-06-05,Alder Property Group,Commercial,Weekly mowing,Won,121.00,121.00,2.1,4.73,Yes
+2026-06-05,Juniper Property Group,Commercial,Weekly mowing,Won,150.00,150.00,1.6,4.99,Yes
+2026-06-05,Lake St #102 (res.),Residential,Weekly mowing,Won,62.00,62.00,0.8,2.02,Yes
+2026-06-05,Ridge St #127 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.4,2.09,Yes
+2026-06-05,Ridge St #127 (res.),Residential,Weekly mowing,Won,72.00,72.00,1.3,3.34,Yes
+2026-06-06,Church St #112 (res.),Residential,Weekly mowing,Won,88.00,88.00,0.9,4.13,Yes
+2026-06-06,Lake St #102 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.7,1.89,Yes
+2026-06-06,Mill St #117 (res.),Residential,Hardscape / patio,Lost,9330.00,0.00,0,0.00,
+2026-06-06,Park St #121 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.4,2.14,Yes
+2026-06-07,Cedar Property Group,Commercial,Weekly mowing,Won,124.00,124.00,2.2,4.86,Yes
+2026-06-07,Meadow St #141 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.5,1.91,Yes
+2026-06-07,Spring St #120 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.5,2.93,Yes
+2026-06-08,Church St #132 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.4,2.85,Yes
+2026-06-08,Mill St #119 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.6,3.15,Yes
+2026-06-09,Juniper Property Group,Commercial,Weekly mowing,Won,110.00,110.00,1.6,3.89,Yes
+2026-06-09,Park St #137 (res.),Residential,Mulch & beds,Won,1220.00,1220.00,7.1,405.00,Yes
+2026-06-09,Spring St #111 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.7,2.42,Yes
+2026-06-10,Spring St #139 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.3,1.75,Yes
+2026-06-11,Orchard St #142 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.3,1.71,Yes
+2026-06-11,Ridge St #104 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.7,2.11,Yes
+2026-06-12,Grace Community Church,Commercial,Weekly mowing,Won,120.00,120.00,1.5,5.37,Yes
+2026-06-12,Main St #108 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.2,2.87,Yes
+2026-06-12,Northgate Plaza,Commercial,Weekly mowing,Won,125.00,125.00,1.6,5.43,Yes
+2026-06-12,Orchard St #136 (res.),Residential,Weekly mowing,Won,90.00,90.00,0.8,4.01,Yes
+2026-06-13,Main St #101 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.3,2.08,Yes
+2026-06-13,Main St #101 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.8,3.36,Yes
+2026-06-15,Lake St #135 (res.),Residential,Weekly mowing,Won,85.00,85.00,1.0,3.51,Yes
+2026-06-15,Meadow St #153 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.6,2.81,Yes
+2026-06-15,Mill St #145 (res.),Residential,Hardscape / patio,Lost,8160.00,0.00,0,0.00,
+2026-06-16,Park St #103 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.2,3.71,Yes
+2026-06-17,Mill St #124 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.0,2.76,Yes
+2026-06-17,Spring St #158 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.4,3.81,Yes
+2026-06-19,Ridge St #104 (res.),Residential,Mulch & beds,Won,660.00,660.00,14.5,226.05,Yes
+2026-06-20,Fir Property Group,Commercial,Mulch & beds,Won,1610.00,1610.00,18.7,478.02,Yes
+2026-06-20,Grace Community Church,Commercial,Weekly mowing,Won,94.00,94.00,1.4,4.40,Yes
+2026-06-20,Main St #149 (res.),Residential,Mulch & beds,Won,640.00,640.00,13.0,242.62,Yes
+2026-06-21,Church St #132 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.1,3.23,Yes
+2026-06-21,Main St #101 (res.),Residential,Weekly mowing,Won,45.00,45.00,1.8,2.06,Yes
+2026-06-21,Mill St #152 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.6,3.11,Yes
+2026-06-21,Park St #103 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.2,2.68,Yes
+2026-06-21,Ridge St #122 (res.),Residential,Weekly mowing,Won,61.00,61.00,0.9,2.31,Yes
+2026-06-22,Hazel Property Group,Commercial,Weekly mowing,Won,146.00,146.00,1.3,6.84,Yes
+2026-06-22,Meadow St #141 (res.),Residential,Weekly mowing,Won,63.00,63.00,0.8,2.06,Yes
+2026-06-22,Meadow St #146 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.6,2.46,Yes
+2026-06-22,Mill St #150 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.1,2.88,Yes
+2026-06-23,Lake St #144 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.4,2.06,Yes
+2026-06-23,Main St #149 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.9,4.14,Yes
+2026-06-23,Ridge St #104 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.6,1.53,Yes
+2026-06-24,Fir Property Group,Commercial,Weekly mowing,Won,154.00,154.00,2.1,6.79,Yes
+2026-06-24,Juniper Property Group,Commercial,Mulch & beds,Won,2160.00,2160.00,25.5,866.23,Yes
+2026-06-25,Mill St #150 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.1,3.28,Yes
+2026-06-26,Church St #132 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.3,1.72,Yes
+2026-06-26,Mill St #124 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.6,3.38,Yes
+2026-06-26,Mill St #150 (res.),Residential,Weekly mowing,Won,91.00,91.00,0.9,3.72,Yes
+2026-06-26,Ridge St #122 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.8,2.60,Yes
+2026-06-26,Spring St #120 (res.),Residential,Mulch & beds,Won,560.00,560.00,14.5,188.80,Yes
+2026-06-26,Spring St #151 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.0,3.46,Yes
+2026-06-27,Church St #156 (res.),Residential,Weekly mowing,Lost,75.00,0.00,0,0.00,
+2026-06-27,Fir Property Group,Commercial,Mulch & beds,Lost,2100.00,0.00,0,0.00,
+2026-06-27,Hill St #157 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.1,4.01,Yes
+2026-06-27,Ridge St #154 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.7,2.28,Yes
+2026-06-28,Birch Property Group,Commercial,Weekly mowing,Won,159.00,159.00,2.8,6.89,Yes
+2026-06-28,Hazel Property Group,Commercial,Weekly mowing,Won,134.00,134.00,2.8,4.89,Yes
+2026-06-28,Park St #116 (res.),Residential,Weekly mowing,Won,95.00,95.00,0.8,3.43,Yes
+2026-07-01,Elm Property Group,Commercial,Weekly mowing,Won,117.00,117.00,1.8,5.38,Yes
+2026-07-01,Mill St #105 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.5,3.02,Yes
+2026-07-01,Park St #137 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.3,3.33,Yes
+2026-07-01,Spring St #120 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.7,3.11,Yes
+2026-07-02,Orchard St #142 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.4,3.20,Yes
+2026-07-02,Ridge St #122 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.5,2.96,Yes
+2026-07-03,Mill St #150 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.5,2.97,Yes
+2026-07-04,Orchard St #142 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.8,2.48,Yes
+2026-07-04,Spring St #143 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.6,1.89,Yes
+2026-07-05,Gum Property Group,Commercial,Weekly mowing,Won,106.00,106.00,2.7,4.71,Yes
+2026-07-05,Main St #149 (res.),Residential,Weekly mowing,Won,70.00,70.00,0.9,3.30,Yes
+2026-07-05,Meadow St #123 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.4,2.70,Yes
+2026-07-05,Spring St #143 (res.),Residential,Weekly mowing,Won,63.00,63.00,1.4,2.87,Yes
+2026-07-06,Church St #118 (res.),Residential,Hardscape / patio,Lost,13080.00,0.00,0,0.00,
+2026-07-06,Mill St #124 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.3,3.17,Yes
+2026-07-07,Main St #149 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.3,1.85,Yes
+2026-07-08,Cedar Property Group,Commercial,Weekly mowing,Won,141.00,141.00,1.9,6.65,No
+2026-07-08,Gum Property Group,Commercial,Hardscape / patio,Lost,12950.00,0.00,0,0.00,
+2026-07-08,Spring St #106 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.6,2.25,Yes
+2026-07-09,Lake St #138 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,2.46,Yes
+2026-07-10,Meadow St #153 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.8,3.87,Yes
+2026-07-10,Riverside Dental,Commercial,Weekly mowing,Won,107.00,107.00,1.4,4.36,Yes
+2026-07-10,Spring St #134 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.1,3.26,Yes
+2026-07-11,Church St #132 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.0,1.91,Yes
+2026-07-11,Meadow St #128 (res.),Residential,Weekly mowing,Lost,90.00,0.00,0,0.00,
+2026-07-11,Ridge St #133 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.2,2.99,Yes
+2026-07-12,Lake St #102 (res.),Residential,Hardscape / patio,Lost,10420.00,0.00,0,0.00,
+2026-07-12,Meadow St #128 (res.),Residential,Weekly mowing,Won,78.00,78.00,0.9,2.73,Yes
+2026-07-13,Main St #160 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.8,2.94,Yes
+2026-07-15,Lakeview HOA,Commercial,Weekly mowing,Won,103.00,103.00,1.6,3.96,Yes
+2026-07-15,Mill St #152 (res.),Residential,Weekly mowing,Lost,94.00,0.00,0,0.00,
+2026-07-15,Park St #116 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.8,3.01,Yes
+2026-07-15,Spring St #158 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.3,4.28,Yes
+2026-07-16,Birch Property Group,Commercial,Weekly mowing,Won,103.00,103.00,2.4,3.66,Yes
+2026-07-16,Riverside Dental,Commercial,Weekly mowing,Won,120.00,120.00,2.3,5.15,Yes
+2026-07-17,Lake St #138 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.0,3.07,Yes
+2026-07-17,Ridge St #133 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.2,1.81,Yes
+2026-07-18,Lakeview HOA,Commercial,Weekly mowing,Won,126.00,126.00,1.4,4.66,Yes
+2026-07-18,Ridge St #131 (res.),Residential,Weekly mowing,Won,68.00,68.00,1.0,2.42,Yes
+2026-07-19,Church St #118 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.07,Yes
+2026-07-19,Fir Property Group,Commercial,Weekly mowing,Won,154.00,154.00,1.4,6.20,Yes
+2026-07-19,Fir Property Group,Commercial,Weekly mowing,Won,82.00,82.00,2.0,3.17,Yes
+2026-07-19,Meadow St #123 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.5,3.14,Yes
+2026-07-19,Meadow St #126 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.2,4.14,Yes
+2026-07-19,Meadow St #153 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.6,4.13,Yes
+2026-07-19,Park St #103 (res.),Residential,Weekly mowing,Won,67.00,67.00,1.0,2.19,Yes
+2026-07-19,Ridge St #113 (res.),Residential,Weekly mowing,Won,67.00,67.00,0.9,3.10,Yes
+2026-07-19,Ridge St #131 (res.),Residential,Weekly mowing,Won,70.00,70.00,1.3,2.39,Yes
+2026-07-20,Juniper Property Group,Commercial,Weekly mowing,Won,155.00,155.00,2.0,6.11,Yes
+2026-07-20,Park St #115 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.5,3.07,Yes
+2026-07-21,Main St #108 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.4,2.52,Yes
+2026-07-21,Ridge St #127 (res.),Residential,Weekly mowing,Won,75.00,75.00,0.8,3.56,Yes
+2026-07-22,Main St #101 (res.),Residential,Weekly mowing,Won,79.00,79.00,0.9,3.00,Yes
+2026-07-23,Meadow St #146 (res.),Residential,Weekly mowing,Won,51.00,51.00,0.8,2.26,Yes
+2026-07-23,Riverside Dental,Commercial,Weekly mowing,Won,162.00,162.00,1.9,5.82,Yes
+2026-07-23,Spring St #151 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.0,3.35,Yes
+2026-07-25,Lake St #102 (res.),Residential,Weekly mowing,Won,78.00,78.00,1.1,2.98,Yes
+2026-07-26,Riverside Dental,Commercial,Weekly mowing,Won,90.00,90.00,1.3,3.22,Yes
+2026-07-27,Birch Property Group,Commercial,Weekly mowing,Won,147.00,147.00,2.5,5.82,Yes
+2026-07-27,Church St #148 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.56,Yes
+2026-07-28,Gum Property Group,Commercial,Weekly mowing,Won,121.00,121.00,1.8,4.15,Yes
+2026-07-28,Lake St #135 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.0,2.96,Yes
+2026-07-28,Main St #108 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.3,2.79,Yes
+2026-07-28,Main St #160 (res.),Residential,Hardscape / patio,Won,6400.00,6400.00,94.4,2863.91,Yes
+2026-08-01,Main St #149 (res.),Residential,Weekly mowing,Won,84.00,84.00,0.8,3.84,Yes
+2026-08-01,Mill St #114 (res.),Residential,Weekly mowing,Won,68.00,68.00,0.9,3.16,Yes
+2026-08-02,Church St #118 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.1,2.84,Yes
+2026-08-02,Lakeview HOA,Commercial,Weekly mowing,Won,90.00,90.00,2.0,3.70,Yes
+2026-08-02,Summit Office Park,Commercial,Weekly mowing,Won,156.00,156.00,1.5,5.17,Yes
+2026-08-03,Church St #156 (res.),Residential,Weekly mowing,Won,55.00,55.00,1.5,2.07,Yes
+2026-08-03,Lake St #102 (res.),Residential,Weekly mowing,Won,46.00,46.00,0.9,1.74,Yes
+2026-08-03,Lake St #138 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.2,2.59,Yes
+2026-08-03,Meadow St #141 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.5,3.23,Yes
+2026-08-04,Lake St #144 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.8,2.67,Yes
+2026-08-04,Ridge St #154 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.3,2.09,Yes
+2026-08-05,Ridge St #110 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.3,2.14,Yes
+2026-08-05,Riverside Dental,Commercial,Weekly mowing,Won,137.00,137.00,1.4,5.87,Yes
+2026-08-06,Meadow St #129 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.4,2.16,Yes
+2026-08-06,Park St #130 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.4,2.39,Yes
+2026-08-07,Ridge St #133 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.3,3.05,Yes
+2026-08-08,Cedar Property Group,Commercial,Weekly mowing,Won,113.00,113.00,1.6,4.18,Yes
+2026-08-08,Church St #148 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.3,3.20,Yes
+2026-08-08,Ridge St #113 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.8,3.12,Yes
+2026-08-08,Spring St #106 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.2,2.32,Yes
+2026-08-10,Meadow St #141 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,1.92,Yes
+2026-08-10,Ridge St #127 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.4,3.42,Yes
+2026-08-11,Meadow St #141 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.5,1.80,Yes
+2026-08-11,Spring St #120 (res.),Residential,Weekly mowing,Won,90.00,90.00,0.8,3.12,Yes
+2026-08-12,Meadow St #146 (res.),Residential,Hardscape / patio,Won,7760.00,7760.00,67.0,3028.71,Yes
+2026-08-12,Mill St #114 (res.),Residential,Hardscape / patio,Lost,3580.00,0.00,0,0.00,
+2026-08-12,Orchard St #136 (res.),Residential,Weekly mowing,Won,61.00,61.00,0.8,2.84,Yes
+2026-08-12,Ridge St #122 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.2,2.38,Yes
+2026-08-12,Ridge St #122 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.07,Yes
+2026-08-12,Spring St #106 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.8,2.76,Yes
+2026-08-13,Orchard St #136 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.0,2.77,Yes
+2026-08-13,Park St #103 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.0,3.34,Yes
+2026-08-15,Lakeview HOA,Commercial,Weekly mowing,Won,125.00,125.00,1.8,5.48,Yes
+2026-08-16,Park St #121 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.3,2.98,Yes
+2026-08-16,Park St #130 (res.),Residential,Weekly mowing,Won,56.00,56.00,0.9,2.25,Yes
+2026-08-17,Ridge St #154 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.3,3.73,Yes
+2026-08-18,Ridge St #154 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.8,3.61,Yes
+2026-08-18,Summit Office Park,Commercial,Weekly mowing,Won,156.00,156.00,1.3,6.41,Yes
+2026-08-19,Lake St #138 (res.),Residential,Weekly mowing,Lost,93.00,0.00,0,0.00,
+2026-08-19,Meadow St #155 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.2,2.98,Yes
+2026-08-19,Mill St #117 (res.),Residential,Weekly mowing,Won,51.00,51.00,1.7,2.08,Yes
+2026-08-19,Park St #115 (res.),Residential,Weekly mowing,Won,46.00,46.00,1.8,1.51,Yes
+2026-08-19,Spring St #134 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.5,2.18,Yes
+2026-08-20,Park St #116 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.1,3.51,Yes
+2026-08-21,Juniper Property Group,Commercial,Weekly mowing,Won,119.00,119.00,2.4,4.10,Yes
+2026-08-21,Meadow St #128 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.1,2.60,Yes
+2026-08-21,Spring St #120 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.4,1.86,Yes
+2026-08-21,Spring St #158 (res.),Residential,Weekly mowing,Won,91.00,91.00,1.6,4.12,Yes
+2026-08-23,Juniper Property Group,Commercial,Weekly mowing,Won,105.00,105.00,2.8,4.43,Yes
+2026-08-23,Meadow St #126 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.0,1.73,Yes
+2026-08-23,Ridge St #122 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.8,1.67,Yes
+2026-08-23,Ridge St #131 (res.),Residential,Weekly mowing,Won,57.00,57.00,1.3,2.23,Yes
+2026-08-24,Church St #125 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.1,2.05,Yes
+2026-08-24,Mill St #119 (res.),Residential,Weekly mowing,Won,45.00,45.00,1.5,1.85,Yes
+2026-08-25,Hazel Property Group,Commercial,Weekly mowing,Won,82.00,82.00,1.5,3.28,Yes
+2026-08-25,Mill St #124 (res.),Residential,Hardscape / patio,Lost,8840.00,0.00,0,0.00,
+2026-08-25,Mill St #124 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.0,3.19,Yes
+2026-08-26,Birch Property Group,Commercial,Weekly mowing,Won,97.00,97.00,2.4,3.71,Yes
+2026-08-26,Main St #108 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.0,2.30,Yes
+2026-08-26,Mill St #124 (res.),Residential,Hardscape / patio,Lost,12890.00,0.00,0,0.00,
+2026-08-26,Spring St #151 (res.),Residential,Weekly mowing,Won,57.00,57.00,0.9,1.89,Yes
+2026-08-27,Gum Property Group,Commercial,Weekly mowing,Won,162.00,162.00,2.1,6.48,Yes
+2026-08-27,Ridge St #154 (res.),Residential,Weekly mowing,Won,55.00,55.00,0.8,2.19,Yes
+2026-08-28,Church St #125 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.1,4.17,Yes
+2026-09-01,Main St #108 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.4,1.68,Yes
+2026-09-01,Park St #121 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.3,3.67,Yes
+2026-09-01,Spring St #120 (res.),Residential,Weekly mowing,Won,53.00,53.00,0.9,1.84,Yes
+2026-09-02,Dogwood Property Group,Commercial,Mulch & beds,Won,1970.00,1970.00,9.1,742.18,Yes
+2026-09-02,Ridge St #113 (res.),Residential,Weekly mowing,Won,85.00,85.00,0.8,3.41,Yes
+2026-09-03,Gum Property Group,Commercial,Weekly mowing,Won,142.00,142.00,1.6,5.40,Yes
+2026-09-03,Meadow St #129 (res.),Residential,Mulch & beds,Won,750.00,750.00,11.5,304.64,Yes
+2026-09-03,Mill St #114 (res.),Residential,Weekly mowing,Won,52.00,52.00,0.9,2.34,Yes
+2026-09-04,Church St #132 (res.),Residential,Weekly mowing,Won,94.00,94.00,0.8,3.34,Yes
+2026-09-04,Meadow St #155 (res.),Residential,Mulch & beds,Lost,1140.00,0.00,0,0.00,
+2026-09-05,Church St #125 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.7,3.75,Yes
+2026-09-05,Dogwood Property Group,Commercial,Weekly mowing,Lost,117.00,0.00,0,0.00,
+2026-09-05,Ridge St #113 (res.),Residential,Hardscape / patio,Won,8940.00,8940.00,119.1,3416.37,Yes
+2026-09-06,Dogwood Property Group,Commercial,Weekly mowing,Won,142.00,142.00,2.3,4.95,Yes
+2026-09-07,Ridge St #127 (res.),Residential,Weekly mowing,Lost,84.00,0.00,0,0.00,
+2026-09-07,Spring St #106 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.2,2.92,Yes
+2026-09-07,Spring St #151 (res.),Residential,Weekly mowing,Won,60.00,60.00,1.7,2.61,Yes
+2026-09-08,Church St #118 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.1,3.80,Yes
+2026-09-08,Lakeview HOA,Commercial,Weekly mowing,Won,105.00,105.00,2.0,4.57,Yes
+2026-09-08,Main St #160 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.5,4.50,Yes
+2026-09-08,Mill St #145 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.8,1.85,Yes
+2026-09-09,Church St #125 (res.),Residential,Hardscape / patio,Lost,6180.00,0.00,0,0.00,
+2026-09-09,Juniper Property Group,Commercial,Weekly mowing,Won,83.00,83.00,1.7,3.59,Yes
+2026-09-09,Main St #101 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.6,3.48,Yes
+2026-09-09,Mill St #145 (res.),Residential,Weekly mowing,Won,47.00,47.00,1.1,1.75,Yes
+2026-09-10,Mill St #117 (res.),Residential,Weekly mowing,Won,81.00,81.00,1.7,3.03,Yes
+2026-09-10,Mill St #152 (res.),Residential,Weekly mowing,Lost,51.00,0.00,0,0.00,
+2026-09-10,Orchard St #136 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.1,3.80,Yes
+2026-09-10,Spring St #106 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.2,1.99,Yes
+2026-09-11,Main St #101 (res.),Residential,Weekly mowing,Won,54.00,54.00,1.7,2.28,Yes
+2026-09-11,Mill St #117 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.4,3.98,Yes
+2026-09-11,Mill St #140 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.6,2.58,Yes
+2026-09-11,Park St #121 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.5,1.79,Yes
+2026-09-12,Gum Property Group,Commercial,Weekly mowing,Won,122.00,122.00,2.7,4.11,Yes
+2026-09-12,Main St #149 (res.),Residential,Weekly mowing,Won,66.00,66.00,1.7,2.64,Yes
+2026-09-13,Meadow St #141 (res.),Residential,Weekly mowing,Won,85.00,85.00,1.2,2.81,Yes
+2026-09-13,Meadow St #146 (res.),Residential,Weekly mowing,Lost,83.00,0.00,0,0.00,
+2026-09-13,Northgate Plaza,Commercial,Weekly mowing,Won,158.00,158.00,1.3,6.85,Yes
+2026-09-13,Park St #121 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.5,3.10,Yes
+2026-09-13,Spring St #158 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.4,2.64,Yes
+2026-09-14,Cedar Property Group,Commercial,Mulch & beds,Won,2310.00,2310.00,18.2,812.31,Yes
+2026-09-14,Lake St #144 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.5,3.08,Yes
+2026-09-14,Mill St #117 (res.),Residential,Weekly mowing,Won,64.00,64.00,1.5,2.58,Yes
+2026-09-14,Mill St #152 (res.),Residential,Mulch & beds,Won,620.00,620.00,16.0,184.84,Yes
+2026-09-14,Summit Office Park,Commercial,Weekly mowing,Won,148.00,148.00,2.0,6.01,Yes
+2026-09-15,Meadow St #126 (res.),Residential,Weekly mowing,Won,73.00,73.00,1.0,2.41,Yes
+2026-09-16,Park St #116 (res.),Residential,Weekly mowing,Won,76.00,76.00,1.6,2.74,Yes
+2026-09-16,Ridge St #110 (res.),Residential,Weekly mowing,Won,48.00,48.00,1.2,1.69,Yes
+2026-09-17,Church St #132 (res.),Residential,Weekly mowing,Won,93.00,93.00,1.8,4.25,Yes
+2026-09-17,Mill St #150 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.7,2.83,Yes
+2026-09-17,Spring St #143 (res.),Residential,Weekly mowing,Won,79.00,79.00,1.4,3.21,Yes
+2026-09-18,Church St #148 (res.),Residential,Weekly mowing,Lost,72.00,0.00,0,0.00,
+2026-09-18,Hill St #157 (res.),Residential,Hardscape / patio,Won,7910.00,7910.00,64.4,3809.60,Yes
+2026-09-18,Park St #137 (res.),Residential,Weekly mowing,Won,58.00,58.00,1.1,2.36,Yes
+2026-09-19,Church St #148 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.1,3.14,Yes
+2026-09-19,Ridge St #127 (res.),Residential,Hardscape / patio,Lost,12080.00,0.00,0,0.00,
+2026-09-19,Ridge St #131 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.1,3.87,Yes
+2026-09-20,Meadow St #155 (res.),Residential,Mulch & beds,Won,1100.00,1100.00,13.7,358.74,Yes
+2026-09-20,Ridge St #110 (res.),Residential,Weekly mowing,Won,90.00,90.00,1.7,4.00,Yes
+2026-09-21,Mill St #152 (res.),Residential,Weekly mowing,Won,54.00,54.00,0.8,1.84,Yes
+2026-09-22,Meadow St #129 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.55,Yes
+2026-09-22,Ridge St #113 (res.),Residential,Mulch & beds,Won,770.00,770.00,13.8,275.31,Yes
+2026-09-22,Ridge St #127 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.5,2.86,Yes
+2026-09-24,Meadow St #109 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.6,3.45,Yes
+2026-09-24,Mill St #150 (res.),Residential,Weekly mowing,Won,84.00,84.00,1.2,2.88,Yes
+2026-09-25,Meadow St #147 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.3,4.08,Yes
+2026-09-25,Mill St #107 (res.),Residential,Mulch & beds,Won,970.00,970.00,11.0,385.61,Yes
+2026-09-25,Park St #130 (res.),Residential,Mulch & beds,Won,470.00,470.00,6.0,185.39,Yes
+2026-09-25,Spring St #139 (res.),Residential,Weekly mowing,Won,65.00,65.00,1.7,2.11,Yes
+2026-09-26,Ridge St #104 (res.),Residential,Weekly mowing,Won,88.00,88.00,0.9,3.68,Yes
+2026-09-27,Main St #108 (res.),Residential,Weekly mowing,Won,49.00,49.00,0.8,2.13,Yes
+2026-09-27,Spring St #106 (res.),Residential,Weekly mowing,Won,62.00,62.00,1.7,2.14,Yes
+2026-09-28,Summit Office Park,Commercial,Weekly mowing,Won,163.00,163.00,1.9,7.47,Yes
+2026-10-01,Mill St #140 (res.),Residential,Weekly mowing,Won,71.00,71.00,1.7,2.37,Yes
+2026-10-01,Ridge St #127 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.5,2.93,Yes
+2026-10-02,Ridge St #110 (res.),Residential,Weekly mowing,Won,77.00,77.00,1.3,2.58,Yes
+2026-10-03,Lakeview HOA,Commercial,Weekly mowing,Won,160.00,160.00,2.1,5.96,Yes
+2026-10-04,Mill St #114 (res.),Residential,Weekly mowing,Won,95.00,95.00,1.3,3.48,Yes
+2026-10-05,Mill St #150 (res.),Residential,Weekly mowing,Won,52.00,52.00,1.0,1.94,Yes
+2026-10-06,Orchard St #142 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.0,4.17,Yes
+2026-10-07,Cedar Property Group,Commercial,Weekly mowing,Won,116.00,116.00,2.6,3.90,Yes
+2026-10-07,Northgate Plaza,Commercial,Weekly mowing,Won,108.00,108.00,1.8,4.29,Yes
+2026-10-07,Park St #137 (res.),Residential,Weekly mowing,Lost,70.00,0.00,0,0.00,
+2026-10-08,Ridge St #122 (res.),Residential,Weekly mowing,Won,94.00,94.00,1.4,4.05,Yes
+2026-10-09,Main St #108 (res.),Residential,Weekly mowing,Won,61.00,61.00,1.4,1.99,Yes
+2026-10-09,Meadow St #146 (res.),Residential,Fall cleanup,Won,660.00,660.00,6.3,41.66,Yes
+2026-10-09,Ridge St #113 (res.),Residential,Weekly mowing,Won,59.00,59.00,1.8,2.75,Yes
+2026-10-10,Fir Property Group,Commercial,Weekly mowing,Won,130.00,130.00,2.8,5.54,Yes
+2026-10-11,Mill St #119 (res.),Residential,Weekly mowing,Won,63.00,63.00,1.4,2.39,Yes
+2026-10-11,Ridge St #131 (res.),Residential,Fall cleanup,Won,370.00,370.00,11.3,21.76,Yes
+2026-10-12,Cedar Property Group,Commercial,Fall cleanup,Lost,670.00,0.00,0,0.00,
+2026-10-12,Meadow St #123 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.7,3.41,Yes
+2026-10-12,Northgate Plaza,Commercial,Weekly mowing,Won,125.00,125.00,1.9,5.60,Yes
+2026-10-12,Park St #130 (res.),Residential,Weekly mowing,Won,76.00,76.00,0.9,2.76,Yes
+2026-10-12,Spring St #151 (res.),Residential,Weekly mowing,Won,70.00,70.00,0.9,2.78,Yes
+2026-10-12,Spring St #151 (res.),Residential,Weekly mowing,Won,87.00,87.00,1.5,3.42,Yes
+2026-10-14,Birch Property Group,Commercial,Weekly mowing,Won,85.00,85.00,1.4,3.53,Yes
+2026-10-14,Park St #103 (res.),Residential,Weekly mowing,Won,49.00,49.00,1.5,2.10,Yes
+2026-10-15,Church St #112 (res.),Residential,Weekly mowing,Won,66.00,66.00,0.9,2.99,Yes
+2026-10-15,Park St #115 (res.),Residential,Weekly mowing,Won,89.00,89.00,1.5,3.87,Yes
+2026-10-15,Spring St #151 (res.),Residential,Weekly mowing,Won,50.00,50.00,1.0,2.27,Yes
+2026-10-16,Hill St #157 (res.),Residential,Weekly mowing,Lost,70.00,0.00,0,0.00,
+2026-10-16,Meadow St #155 (res.),Residential,Fall cleanup,Lost,550.00,0.00,0,0.00,
+2026-10-16,Park St #121 (res.),Residential,Fall cleanup,Won,670.00,670.00,9.5,37.98,Yes
+2026-10-16,Ridge St #154 (res.),Residential,Weekly mowing,Won,80.00,80.00,0.9,3.16,Yes
+2026-10-17,Alder Property Group,Commercial,Weekly mowing,Won,163.00,163.00,1.9,7.76,Yes
+2026-10-19,Elm Property Group,Commercial,Weekly mowing,Won,147.00,147.00,2.9,6.43,Yes
+2026-10-19,Meadow St #126 (res.),Residential,Weekly mowing,Won,92.00,92.00,1.7,3.03,Yes
+2026-10-19,Orchard St #142 (res.),Residential,Weekly mowing,Won,80.00,80.00,1.6,2.66,Yes
+2026-10-19,Park St #116 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.5,2.47,Yes
+2026-10-20,Ridge St #113 (res.),Residential,Weekly mowing,Won,88.00,88.00,1.2,3.40,Yes
+2026-10-21,Hazel Property Group,Commercial,Weekly mowing,Won,108.00,108.00,1.5,3.87,Yes
+2026-10-21,Meadow St #123 (res.),Residential,Weekly mowing,Won,74.00,74.00,1.3,3.28,Yes
+2026-10-22,Alder Property Group,Commercial,Weekly mowing,Won,116.00,116.00,2.5,4.98,Yes
+2026-10-22,Main St #160 (res.),Residential,Weekly mowing,Won,83.00,83.00,1.2,3.34,Yes
+2026-10-23,Gum Property Group,Commercial,Weekly mowing,Won,140.00,140.00,1.5,6.01,Yes
+2026-10-23,Mill St #145 (res.),Residential,Weekly mowing,Won,82.00,82.00,1.0,3.73,Yes
+2026-10-23,Northgate Plaza,Commercial,Weekly mowing,Won,119.00,119.00,2.8,4.06,Yes
+2026-10-23,Ridge St #104 (res.),Residential,Weekly mowing,Won,81.00,81.00,0.9,3.83,Yes
+2026-10-23,Spring St #158 (res.),Residential,Fall cleanup,Won,370.00,370.00,8.6,25.09,Yes
+2026-10-24,Juniper Property Group,Commercial,Weekly mowing,Won,103.00,103.00,1.4,3.38,Yes
+2026-10-24,Juniper Property Group,Commercial,Weekly mowing,Won,140.00,140.00,1.4,6.23,Yes
+2026-10-24,Lake St #144 (res.),Residential,Fall cleanup,Won,390.00,390.00,6.4,22.30,Yes
+2026-10-24,Mill St #152 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.5,2.33,Yes
+2026-10-24,Park St #121 (res.),Residential,Weekly mowing,Won,69.00,69.00,1.7,2.51,Yes
+2026-10-24,Spring St #111 (res.),Residential,Weekly mowing,Won,63.00,63.00,0.9,2.02,Yes
+2026-10-24,Spring St #151 (res.),Residential,Weekly mowing,Won,53.00,53.00,0.8,1.73,Yes
+2026-10-25,Dogwood Property Group,Commercial,Weekly mowing,Won,103.00,103.00,2.2,4.74,Yes
+2026-10-25,Dogwood Property Group,Commercial,Weekly mowing,Won,133.00,133.00,2.2,4.47,No
+2026-10-26,Lake St #135 (res.),Residential,Weekly mowing,Won,58.00,58.00,0.9,2.35,Yes
+2026-10-26,Ridge St #127 (res.),Residential,Weekly mowing,Won,75.00,75.00,1.1,2.66,Yes
+2026-10-26,Ridge St #154 (res.),Residential,Weekly mowing,Won,53.00,53.00,1.5,2.13,Yes
+2026-10-26,Riverside Dental,Commercial,Weekly mowing,Won,96.00,96.00,2.3,4.51,Yes
+2026-10-26,Spring St #158 (res.),Residential,Fall cleanup,Won,310.00,310.00,11.0,16.09,Yes
+2026-10-27,Birch Property Group,Commercial,Weekly mowing,Won,131.00,131.00,2.5,6.06,Yes
+2026-10-27,Church St #118 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.0,1.98,Yes
+2026-10-27,Gum Property Group,Commercial,Weekly mowing,Lost,105.00,0.00,0,0.00,
+2026-10-27,Spring St #106 (res.),Residential,Weekly mowing,Won,56.00,56.00,1.6,2.39,Yes
+2026-10-27,Spring St #106 (res.),Residential,Weekly mowing,Won,86.00,86.00,1.7,2.77,Yes
+2026-10-27,Spring St #111 (res.),Residential,Fall cleanup,Won,600.00,600.00,5.2,39.70,Yes
+2026-10-27,Spring St #120 (res.),Residential,Weekly mowing,Won,45.00,45.00,0.8,1.52,Yes
+2026-10-28,Lake St #138 (res.),Residential,Weekly mowing,Won,72.00,72.00,0.9,2.62,Yes
+2026-11-04,Cedar Property Group,Commercial,Fall cleanup,Lost,970.00,0.00,0,0.00,
+2026-11-09,Main St #101 (res.),Residential,Fall cleanup,Lost,270.00,0.00,0,0.00,
+2026-11-13,Ridge St #122 (res.),Residential,Fall cleanup,Won,410.00,410.00,11.0,24.91,Yes
+2026-11-19,Spring St #139 (res.),Residential,Fall cleanup,Won,670.00,670.00,5.9,33.28,Yes
+2026-11-21,Main St #108 (res.),Residential,Fall cleanup,Won,600.00,600.00,11.5,39.49,Yes
+2026-11-22,Elm Property Group,Commercial,Fall cleanup,Won,560.00,560.00,7.2,32.43,Yes
+2026-11-22,Meadow St #128 (res.),Residential,Fall cleanup,Won,430.00,430.00,6.2,29.36,No
+2026-11-25,Ridge St #154 (res.),Residential,Fall cleanup,Lost,440.00,0.00,0,0.00,
+2026-11-27,Park St #115 (res.),Residential,Fall cleanup,Lost,550.00,0.00,0,0.00,
+2026-12-01,Lakeview HOA,Commercial,Snow removal,Won,210.00,210.00,1.9,10.27,Yes
+2026-12-02,Hazel Property Group,Commercial,Snow removal,Won,190.00,190.00,4.6,8.89,Yes
+2026-12-03,Fir Property Group,Commercial,Snow removal,Lost,550.00,0.00,0,0.00,
+2026-12-04,Fir Property Group,Commercial,Snow removal,Won,650.00,650.00,6.4,37.85,No
+2026-12-04,Riverside Dental,Commercial,Snow removal,Lost,790.00,0.00,0,0.00,
+2026-12-05,Main St #108 (res.),Residential,Snow removal,Won,140.00,140.00,2.1,5.63,No
+2026-12-07,Summit Office Park,Commercial,Snow removal,Lost,250.00,0.00,0,0.00,
+2026-12-09,Main St #149 (res.),Residential,Snow removal,Lost,330.00,0.00,0,0.00,
+2026-12-12,Alder Property Group,Commercial,Snow removal,Open quote,670.00,0.00,0,0.00,
+2026-12-12,Spring St #134 (res.),Residential,Snow removal,Open quote,90.00,0.00,0,0.00,
+2026-12-15,Grace Community Church,Commercial,Snow removal,Won,540.00,540.00,2.1,23.39,No
+2026-12-17,Mill St #119 (res.),Residential,Snow removal,Won,410.00,410.00,2.9,23.61,Yes
+2026-12-17,Mill St #124 (res.),Residential,Snow removal,Won,80.00,80.00,2.8,3.84,Yes
+2026-12-17,Mill St #150 (res.),Residential,Snow removal,Open quote,140.00,0.00,0,0.00,
+2026-12-18,Mill St #117 (res.),Residential,Snow removal,Open quote,90.00,0.00,0,0.00,
+2026-12-19,Northgate Plaza,Commercial,Snow removal,Lost,720.00,0.00,0,0.00,
+2026-12-20,Juniper Property Group,Commercial,Snow removal,Open quote,300.00,0.00,0,0.00,
+2026-12-21,Meadow St #123 (res.),Residential,Snow removal,Open quote,180.00,0.00,0,0.00,
+2026-12-23,Gum Property Group,Commercial,Snow removal,Open quote,540.00,0.00,0,0.00,
+2026-12-23,Meadow St #153 (res.),Residential,Snow removal,Won,440.00,440.00,2.2,24.74,No
+2026-12-24,Alder Property Group,Commercial,Snow removal,Won,750.00,750.00,1.9,33.08,Yes
+2026-12-24,Juniper Property Group,Commercial,Snow removal,Open quote,290.00,0.00,0,0.00,
+2026-12-26,Grace Community Church,Commercial,Snow removal,Open quote,130.00,0.00,0,0.00,
+2026-12-26,Mill St #150 (res.),Residential,Snow removal,Lost,80.00,0.00,0,0.00,
+2026-12-27,Summit Office Park,Commercial,Snow removal,Won,180.00,180.00,2.6,8.11,Yes
+</script>
+<script id="sample-hard" type="text/csv">date,customer,customer_type,service,status,quote_amount,revenue,labor_hours,materials_cost,paid
+2026-01-05,Meadow St #223 (res.),Residential,Chimney & brick repair,Lost,810.00,0.00,0,0.00,
+2026-01-11,Park St #224 (res.),Residential,Chimney & brick repair,Lost,2850.00,0.00,0,0.00,
+2026-01-22,Granite Property Group,Commercial,Chimney & brick repair,Lost,5780.00,0.00,0,0.00,
+2026-01-24,Summer St #290 (res.),Residential,Chimney & brick repair,Lost,2610.00,0.00,0,0.00,
+2026-02-09,Orchard St #249 (res.),Residential,Chimney & brick repair,Won,4970.00,4970.00,78.2,936.63,Yes
+2026-02-15,Harbor Condo Trust,Commercial,Chimney & brick repair,Lost,2160.00,0.00,0,0.00,
+2026-02-16,Summer St #211 (res.),Residential,Chimney & brick repair,Lost,6250.00,0.00,0,0.00,
+2026-02-18,Harbor Condo Trust,Commercial,Chimney & brick repair,Lost,5980.00,0.00,0,0.00,
+2026-02-21,Hill St #311 (res.),Residential,Chimney & brick repair,Lost,2950.00,0.00,0,0.00,
+2026-02-22,Forest St #260 (res.),Residential,Chimney & brick repair,Lost,5060.00,0.00,0,0.00,
+2026-03-02,Hill St #203 (res.),Residential,Chimney & brick repair,Lost,4130.00,0.00,0,0.00,
+2026-03-08,Hill St #254 (res.),Residential,Chimney & brick repair,Won,4770.00,4770.00,74.6,838.35,Yes
+2026-03-22,Meadow St #223 (res.),Residential,Chimney & brick repair,Won,1830.00,1830.00,27.8,348.33,Yes
+2026-03-27,Spring St #246 (res.),Residential,Chimney & brick repair,Lost,2340.00,0.00,0,0.00,
+2026-04-02,Lake St #230 (res.),Residential,Retaining wall,Won,4310.00,4310.00,47.0,1612.91,Yes
+2026-04-02,Orchard St #216 (res.),Residential,Chimney & brick repair,Lost,3270.00,0.00,0,0.00,
+2026-04-03,Ridge St #275 (res.),Residential,Paver patio,Won,17460.00,17460.00,182.9,7830.04,Yes
+2026-04-04,Summer St #288 (res.),Residential,Retaining wall,Lost,13300.00,0.00,0,0.00,
+2026-04-07,Granite Property Group,Commercial,Retaining wall,Won,15150.00,15150.00,153.5,6607.24,Yes
+2026-04-08,Mill St #286 (res.),Residential,Walkway & steps,Won,4440.00,4440.00,51.6,1419.87,Yes
+2026-04-09,Park St #318 (res.),Residential,Paver patio,Won,9670.00,9670.00,97.4,4085.76,Yes
+2026-04-10,Mill St #259 (res.),Residential,Chimney & brick repair,Lost,5200.00,0.00,0,0.00,
+2026-04-10,Mill St #302 (res.),Residential,Paver patio,Won,22780.00,22780.00,270.5,8184.86,Yes
+2026-04-11,Ridge St #303 (res.),Residential,Walkway & steps,Lost,7970.00,0.00,0,0.00,
+2026-04-12,Ridge St #266 (res.),Residential,Chimney & brick repair,Lost,1610.00,0.00,0,0.00,
+2026-04-13,Mill St #218 (res.),Residential,Chimney & brick repair,Won,5370.00,5370.00,73.2,996.12,Yes
+2026-04-14,Hill St #254 (res.),Residential,Walkway & steps,Won,4350.00,4350.00,48.9,1576.77,Yes
+2026-04-15,Hill St #254 (res.),Residential,Retaining wall,Lost,23970.00,0.00,0,0.00,
+2026-04-17,St. Mark Parish,Commercial,Retaining wall,Lost,24830.00,0.00,0,0.00,
+2026-04-19,Brookside HOA,Commercial,Chimney & brick repair,Lost,4560.00,0.00,0,0.00,
+2026-04-20,Hill St #281 (res.),Residential,Chimney & brick repair,Won,2940.00,2940.00,36.7,512.31,Yes
+2026-04-21,Mill St #214 (res.),Residential,Paver patio,Lost,17340.00,0.00,0,0.00,
+2026-04-22,Mill St #274 (res.),Residential,Paver patio,Lost,12380.00,0.00,0,0.00,
+2026-04-22,St. Mark Parish,Commercial,Chimney & brick repair,Won,910.00,910.00,11.6,176.54,Yes
+2026-04-23,Ridge St #236 (res.),Residential,Paver patio,Won,20790.00,20790.00,226.3,10251.19,Yes
+2026-05-01,Spring St #219 (res.),Residential,Fire pit / outdoor kitchen,Lost,5890.00,0.00,0,0.00,
+2026-05-03,Lake St #315 (res.),Residential,Paver patio,Won,19000.00,19000.00,205.5,8530.16,Yes
+2026-05-04,Lake St #217 (res.),Residential,Driveway apron & curbing,Lost,3680.00,0.00,0,0.00,
+2026-05-08,Church St #245 (res.),Residential,Paver patio,Lost,15710.00,0.00,0,0.00,
+2026-05-10,Mill St #274 (res.),Residential,Paver patio,Won,23520.00,23520.00,224.7,9953.68,Yes
+2026-05-11,Spring St #233 (res.),Residential,Paver patio,Lost,9570.00,0.00,0,0.00,
+2026-05-12,Hill St #204 (res.),Residential,Fire pit / outdoor kitchen,Lost,12400.00,0.00,0,0.00,
+2026-05-14,Mill St #286 (res.),Residential,Fire pit / outdoor kitchen,Won,12050.00,12050.00,102.6,5097.09,Yes
+2026-05-17,St. Mark Parish,Commercial,Driveway apron & curbing,Won,5410.00,5410.00,36.3,2127.64,Yes
+2026-05-18,Park St #273 (res.),Residential,Walkway & steps,Lost,6190.00,0.00,0,0.00,
+2026-05-24,Main St #295 (res.),Residential,Paver patio,Lost,17320.00,0.00,0,0.00,
+2026-05-24,Park St #257 (res.),Residential,Walkway & steps,Won,5110.00,5110.00,55.1,1755.39,Yes
+2026-05-25,Ridge St #251 (res.),Residential,Retaining wall,Lost,16140.00,0.00,0,0.00,
+2026-05-26,Orchard St #261 (res.),Residential,Walkway & steps,Lost,3160.00,0.00,0,0.00,
+2026-06-01,Ridge St #251 (res.),Residential,Paver patio,Lost,23930.00,0.00,0,0.00,
+2026-06-06,Park St #297 (res.),Residential,Paver patio,Lost,14500.00,0.00,0,0.00,
+2026-06-07,Spring St #264 (res.),Residential,Paver patio,Lost,12310.00,0.00,0,0.00,
+2026-06-10,Church St #279 (res.),Residential,Paver patio,Won,9650.00,9650.00,121.8,4381.28,Yes
+2026-06-10,Meadow St #231 (res.),Residential,Walkway & steps,Lost,5630.00,0.00,0,0.00,
+2026-06-13,Ridge St #222 (res.),Residential,Walkway & steps,Lost,8060.00,0.00,0,0.00,
+2026-06-14,Hill St #250 (res.),Residential,Walkway & steps,Won,2840.00,2840.00,32.9,1047.29,Yes
+2026-06-15,Forest St #227 (res.),Residential,Paver patio,Lost,7780.00,0.00,0,0.00,
+2026-06-17,Mill St #293 (res.),Residential,Paver patio,Won,23590.00,23590.00,257.5,10687.82,Yes
+2026-06-20,Hill St #203 (res.),Residential,Paver patio,Lost,10140.00,0.00,0,0.00,
+2026-06-20,Hill St #210 (res.),Residential,Driveway apron & curbing,Lost,6820.00,0.00,0,0.00,
+2026-06-27,Meadow St #223 (res.),Residential,Fire pit / outdoor kitchen,Lost,7830.00,0.00,0,0.00,
+2026-06-27,Mill St #218 (res.),Residential,Walkway & steps,Lost,8330.00,0.00,0,0.00,
+2026-06-27,Orchard St #291 (res.),Residential,Walkway & steps,Lost,3250.00,0.00,0,0.00,
+2026-06-27,Ridge St #303 (res.),Residential,Walkway & steps,Lost,3280.00,0.00,0,0.00,
+2026-07-02,Park St #320 (res.),Residential,Walkway & steps,Lost,7770.00,0.00,0,0.00,
+2026-07-03,Hill St #241 (res.),Residential,Paver patio,Won,8460.00,8460.00,91.5,3477.59,Yes
+2026-07-04,Park St #257 (res.),Residential,Fire pit / outdoor kitchen,Lost,17450.00,0.00,0,0.00,
+2026-07-05,Mill St #234 (res.),Residential,Retaining wall,Lost,14090.00,0.00,0,0.00,
+2026-07-07,Hill St #311 (res.),Residential,Paver patio,Lost,23480.00,0.00,0,0.00,
+2026-07-10,Summer St #229 (res.),Residential,Fire pit / outdoor kitchen,Lost,12270.00,0.00,0,0.00,
+2026-07-12,Spring St #205 (res.),Residential,Paver patio,Lost,6380.00,0.00,0,0.00,
+2026-07-14,Orchard St #265 (res.),Residential,Retaining wall,Lost,4130.00,0.00,0,0.00,
+2026-07-15,Mill St #234 (res.),Residential,Walkway & steps,Won,5040.00,5040.00,53.5,2015.76,Yes
+2026-07-15,Ridge St #240 (res.),Residential,Fire pit / outdoor kitchen,Won,14730.00,14730.00,160.1,7815.80,Yes
+2026-07-15,Summer St #211 (res.),Residential,Paver patio,Lost,15340.00,0.00,0,0.00,
+2026-07-18,Church St #313 (res.),Residential,Paver patio,Lost,15050.00,0.00,0,0.00,
+2026-07-21,Meadow St #287 (res.),Residential,Paver patio,Lost,11680.00,0.00,0,0.00,
+2026-07-22,Lake St #208 (res.),Residential,Walkway & steps,Won,2560.00,2560.00,25.9,773.53,Yes
+2026-07-24,Park St #320 (res.),Residential,Paver patio,Lost,19230.00,0.00,0,0.00,
+2026-07-25,Park St #318 (res.),Residential,Paver patio,Lost,14750.00,0.00,0,0.00,
+2026-07-26,Mill St #214 (res.),Residential,Retaining wall,Lost,4630.00,0.00,0,0.00,
+2026-07-26,Mill St #267 (res.),Residential,Fire pit / outdoor kitchen,Won,4910.00,4910.00,40.2,2021.71,Yes
+2026-07-28,Park St #282 (res.),Residential,Retaining wall,Won,9680.00,9680.00,98.5,4086.22,Yes
+2026-08-01,Summer St #252 (res.),Residential,Paver patio,Won,14190.00,14190.00,174.8,5561.05,Yes
+2026-08-03,Ridge St #240 (res.),Residential,Fire pit / outdoor kitchen,Won,22810.00,22810.00,167.1,12130.95,Yes
+2026-08-03,Summer St #317 (res.),Residential,Walkway & steps,Lost,6900.00,0.00,0,0.00,
+2026-08-04,Spring St #219 (res.),Residential,Paver patio,Won,9840.00,9840.00,119.0,3988.71,Yes
+2026-08-08,Church St #263 (res.),Residential,Fire pit / outdoor kitchen,Lost,22250.00,0.00,0,0.00,
+2026-08-08,Ridge St #251 (res.),Residential,Driveway apron & curbing,Lost,11740.00,0.00,0,0.00,
+2026-08-09,Mill St #271 (res.),Residential,Walkway & steps,Won,6010.00,6010.00,72.6,2411.10,Yes
+2026-08-10,Spring St #309 (res.),Residential,Retaining wall,Lost,26620.00,0.00,0,0.00,
+2026-08-12,Ridge St #280 (res.),Residential,Driveway apron & curbing,Lost,11170.00,0.00,0,0.00,
+2026-08-13,Ridge St #304 (res.),Residential,Fire pit / outdoor kitchen,Lost,27220.00,0.00,0,0.00,
+2026-08-14,Ridge St #232 (res.),Residential,Fire pit / outdoor kitchen,Lost,21660.00,0.00,0,0.00,
+2026-08-15,Lake St #307 (res.),Residential,Paver patio,Lost,6570.00,0.00,0,0.00,
+2026-08-16,Mill St #218 (res.),Residential,Paver patio,Won,21600.00,21600.00,207.7,10595.63,Yes
+2026-08-16,Mill St #293 (res.),Residential,Fire pit / outdoor kitchen,Lost,5280.00,0.00,0,0.00,
+2026-08-18,Hill St #306 (res.),Residential,Walkway & steps,Won,8490.00,8490.00,97.4,2626.68,Yes
+2026-08-18,Park St #285 (res.),Residential,Walkway & steps,Won,7160.00,7160.00,72.0,2345.01,Yes
+2026-08-20,Harbor Condo Trust,Commercial,Paver patio,Lost,13080.00,0.00,0,0.00,
+2026-08-21,Hill St #254 (res.),Residential,Walkway & steps,Lost,4870.00,0.00,0,0.00,
+2026-08-22,Forest St #227 (res.),Residential,Fire pit / outdoor kitchen,Lost,13040.00,0.00,0,0.00,
+2026-08-22,Lake St #208 (res.),Residential,Retaining wall,Lost,7500.00,0.00,0,0.00,
+2026-08-22,Ridge St #275 (res.),Residential,Paver patio,Won,6220.00,6220.00,58.2,2326.22,Yes
+2026-08-24,Main St #242 (res.),Residential,Driveway apron & curbing,Won,9640.00,9640.00,75.0,3793.28,Yes
+2026-08-25,Forest St #314 (res.),Residential,Driveway apron & curbing,Lost,11950.00,0.00,0,0.00,
+2026-08-25,Ridge St #232 (res.),Residential,Walkway & steps,Lost,5760.00,0.00,0,0.00,
+2026-08-26,Park St #273 (res.),Residential,Fire pit / outdoor kitchen,Lost,12520.00,0.00,0,0.00,
+2026-08-26,Spring St #309 (res.),Residential,Walkway & steps,Won,4830.00,4830.00,61.5,1771.16,Yes
+2026-08-28,Park St #270 (res.),Residential,Retaining wall,Lost,17630.00,0.00,0,0.00,
+2026-09-01,Hill St #254 (res.),Residential,Chimney & brick repair,Lost,1900.00,0.00,0,0.00,
+2026-09-02,Orchard St #294 (res.),Residential,Chimney & brick repair,Lost,1450.00,0.00,0,0.00,
+2026-09-03,Summer St #229 (res.),Residential,Walkway & steps,Lost,5290.00,0.00,0,0.00,
+2026-09-04,Park St #282 (res.),Residential,Retaining wall,Lost,23710.00,0.00,0,0.00,
+2026-09-06,Hill St #241 (res.),Residential,Retaining wall,Won,27160.00,27160.00,301.8,9974.13,Yes
+2026-09-11,Orchard St #256 (res.),Residential,Driveway apron & curbing,Won,6490.00,6490.00,56.6,2785.04,Yes
+2026-09-13,Church St #278 (res.),Residential,Paver patio,Won,7410.00,7410.00,69.9,3203.46,Yes
+2026-09-13,Mill St #267 (res.),Residential,Driveway apron & curbing,Won,3750.00,3750.00,33.0,1465.96,Yes
+2026-09-13,St. Mark Parish,Commercial,Retaining wall,Lost,8290.00,0.00,0,0.00,
+2026-09-15,Spring St #209 (res.),Residential,Chimney & brick repair,Lost,2850.00,0.00,0,0.00,
+2026-09-16,Forest St #227 (res.),Residential,Walkway & steps,Lost,4700.00,0.00,0,0.00,
+2026-09-19,Mill St #298 (res.),Residential,Driveway apron & curbing,Won,2660.00,2660.00,19.7,1077.35,Yes
+2026-09-21,Church St #247 (res.),Residential,Fire pit / outdoor kitchen,Lost,20900.00,0.00,0,0.00,
+2026-09-21,Hill St #305 (res.),Residential,Chimney & brick repair,Lost,3940.00,0.00,0,0.00,
+2026-09-23,Hill St #254 (res.),Residential,Paver patio,Lost,20830.00,0.00,0,0.00,
+2026-09-23,Mill St #218 (res.),Residential,Paver patio,Lost,16620.00,0.00,0,0.00,
+2026-09-24,Mill St #302 (res.),Residential,Paver patio,Won,23340.00,23340.00,218.0,9956.19,Yes
+2026-09-25,Park St #224 (res.),Residential,Walkway & steps,Lost,5140.00,0.00,0,0.00,
+2026-10-01,Mill St #253 (res.),Residential,Retaining wall,Lost,25450.00,0.00,0,0.00,
+2026-10-05,Mill St #286 (res.),Residential,Driveway apron & curbing,Lost,10550.00,0.00,0,0.00,
+2026-10-05,Spring St #312 (res.),Residential,Chimney & brick repair,Won,5420.00,5420.00,79.7,1040.79,Yes
+2026-10-07,Spring St #202 (res.),Residential,Retaining wall,Won,20480.00,20480.00,180.2,8132.89,Yes
+2026-10-09,Spring St #264 (res.),Residential,Retaining wall,Lost,7300.00,0.00,0,0.00,
+2026-10-12,Brookside HOA,Commercial,Paver patio,Lost,9560.00,0.00,0,0.00,
+2026-10-12,Northgate Plaza,Commercial,Driveway apron & curbing,Won,7860.00,7860.00,62.5,3528.33,Yes
+2026-10-14,Granite Property Group,Commercial,Driveway apron & curbing,Lost,7880.00,0.00,0,0.00,
+2026-10-14,Granite Property Group,Commercial,Paver patio,Lost,21540.00,0.00,0,0.00,
+2026-10-15,Meadow St #212 (res.),Residential,Chimney & brick repair,Lost,1380.00,0.00,0,0.00,
+2026-10-18,Harbor Condo Trust,Commercial,Retaining wall,Lost,9220.00,0.00,0,0.00,
+2026-10-19,Orchard St #265 (res.),Residential,Walkway & steps,Won,6300.00,6300.00,82.2,2089.97,No
+2026-10-20,Park St #320 (res.),Residential,Chimney & brick repair,Won,5500.00,5500.00,85.2,924.96,Yes
+2026-10-21,Granite Property Group,Commercial,Paver patio,Lost,9840.00,0.00,0,0.00,
+2026-10-22,Northgate Plaza,Commercial,Driveway apron & curbing,Lost,11610.00,0.00,0,0.00,
+2026-10-25,Harbor Condo Trust,Commercial,Paver patio,Lost,12920.00,0.00,0,0.00,
+2026-10-27,Ridge St #266 (res.),Residential,Chimney & brick repair,Won,1590.00,1590.00,18.7,312.52,Yes
+2026-11-03,Spring St #209 (res.),Residential,Retaining wall,Lost,28200.00,0.00,0,0.00,
+2026-11-04,Church St #207 (res.),Residential,Walkway & steps,Won,4820.00,4820.00,55.2,1516.48,No
+2026-11-05,Brookside HOA,Commercial,Retaining wall,Lost,17470.00,0.00,0,0.00,
+2026-11-05,Hill St #215 (res.),Residential,Retaining wall,Lost,9300.00,0.00,0,0.00,
+2026-11-07,Forest St #301 (res.),Residential,Chimney & brick repair,Won,2470.00,2470.00,36.0,417.42,Yes
+2026-11-10,Spring St #202 (res.),Residential,Walkway & steps,Won,2990.00,2990.00,37.8,919.45,No
+2026-11-16,Church St #289 (res.),Residential,Retaining wall,Won,6240.00,6240.00,57.2,2758.32,Yes
+2026-11-17,Hill St #225 (res.),Residential,Retaining wall,Open quote,14910.00,0.00,0,0.00,
+2026-11-21,Orchard St #216 (res.),Residential,Walkway & steps,Open quote,7450.00,0.00,0,0.00,
+2026-11-24,Church St #310 (res.),Residential,Retaining wall,Open quote,17270.00,0.00,0,0.00,
+2026-11-26,Mill St #271 (res.),Residential,Walkway & steps,Open quote,6380.00,0.00,0,0.00,
+2026-12-07,Mill St #253 (res.),Residential,Chimney & brick repair,Won,3800.00,3800.00,47.7,655.79,No
+2026-12-13,Oakview Office Park,Commercial,Chimney & brick repair,Open quote,4560.00,0.00,0,0.00,
+2026-12-20,Park St #257 (res.),Residential,Chimney & brick repair,Open quote,1850.00,0.00,0,0.00,
+2026-12-26,Hill St #254 (res.),Residential,Chimney & brick repair,Open quote,4250.00,0.00,0,0.00,
+</script>
+<script id="cbp" type="application/json">{"source":"U.S. Census Bureau, County Business Patterns 2023 (with 2022 for change), api.census.gov","trades":{"Landscaping":{"Alabama":{"estab":1359,"emp":9837,"pay":44943,"estab22":1377},"Alaska":{"estab":215,"emp":870,"pay":62739,"estab22":208},"Arizona":{"estab":1817,"emp":19632,"pay":45282,"estab22":1780},"Arkansas":{"estab":753,"emp":4607,"pay":42497,"estab22":734},"California":{"estab":9393,"emp":103803,"pay":51055,"estab22":9325},"Colorado":{"estab":2446,"emp":17630,"pay":59331,"estab22":2448},"Connecticut":{"estab":2170,"emp":10103,"pay":59876,"estab22":2258},"Delaware":{"estab":456,"emp":4285,"pay":51659,"estab22":428},"District of Columbia":{"estab":22,"emp":198,"pay":33561,"estab22":31},"Florida":{"estab":10670,"emp":78430,"pay":41352,"estab22":10548},"Georgia":{"estab":3242,"emp":23535,"pay":48102,"estab22":3253},"Hawaii":{"estab":378,"emp":3559,"pay":50203,"estab22":377},"Idaho":{"estab":1166,"emp":6135,"pay":51496,"estab22":1112},"Illinois":{"estab":5034,"emp":23331,"pay":69346,"estab22":5027},"Indiana":{"estab":2463,"emp":17467,"pay":47982,"estab22":2433},"Iowa":{"estab":1242,"emp":7493,"pay":51801,"estab22":1233},"Kansas":{"estab":991,"emp":7446,"pay":48880,"estab22":967},"Kentucky":{"estab":1130,"emp":8853,"pay":45945,"estab22":1144},"Louisiana":{"estab":979,"emp":6534,"pay":43345,"estab22":944},"Maine":{"estab":964,"emp":3914,"pay":56230,"estab22":972},"Maryland":{"estab":2052,"emp":19366,"pay":48095,"estab22":2084},"Massachusetts":{"estab":4555,"emp":18649,"pay":74736,"estab22":4516},"Michigan":{"estab":3797,"emp":20967,"pay":60317,"estab22":3696},"Minnesota":{"estab":2397,"emp":13696,"pay":58577,"estab22":2373},"Mississippi":{"estab":601,"emp":3779,"pay":40090,"estab22":588},"Missouri":{"estab":2199,"emp":13201,"pay":48758,"estab22":2195},"Montana":{"estab":694,"emp":2435,"pay":53425,"estab22":669},"Nebraska":{"estab":939,"emp":4878,"pay":52596,"estab22":950},"Nevada":{"estab":834,"emp":10949,"pay":45668,"estab22":837},"New Hampshire":{"estab":1027,"emp":5174,"pay":60046,"estab22":1020},"New Jersey":{"estab":4734,"emp":21755,"pay":56062,"estab22":4718},"New Mexico":{"estab":405,"emp":3200,"pay":41433,"estab22":403},"New York":{"estab":7725,"emp":33359,"pay":62725,"estab22":7704},"North Carolina":{"estab":4361,"emp":31542,"pay":44669,"estab22":4303},"North Dakota":{"estab":285,"emp":1209,"pay":60006,"estab22":281},"Ohio":{"estab":4228,"emp":28603,"pay":51280,"estab22":4191},"Oklahoma":{"estab":1022,"emp":7210,"pay":43058,"estab22":1020},"Oregon":{"estab":1893,"emp":11299,"pay":47815,"estab22":1843},"Pennsylvania":{"estab":5179,"emp":28339,"pay":53983,"estab22":5178},"Rhode Island":{"estab":794,"emp":2885,"pay":73447,"estab22":787},"South Carolina":{"estab":1910,"emp":13383,"pay":44356,"estab22":1896},"South Dakota":{"estab":376,"emp":1460,"pay":50038,"estab22":361},"Tennessee":{"estab":1991,"emp":15585,"pay":50821,"estab22":1928},"Texas":{"estab":5568,"emp":60794,"pay":48920,"estab22":5509},"Utah":{"estab":1471,"emp":7888,"pay":53484,"estab22":1448},"Vermont":{"estab":521,"emp":1462,"pay":55877,"estab22":523},"Virginia":{"estab":3096,"emp":25931,"pay":47143,"estab22":3082},"Washington":{"estab":3194,"emp":19278,"pay":52617,"estab22":3206},"West Virginia":{"estab":402,"emp":2048,"pay":44861,"estab22":385},"Wisconsin":{"estab":2490,"emp":13641,"pay":53199,"estab22":2479},"Wyoming":{"estab":339,"emp":1272,"pay":54002,"estab22":337},"American Samoa":{"estab":7,"emp":87,"pay":8943,"estab22":9},"Guam":{"estab":23,"emp":617,"pay":25066,"estab22":23},"Commonwealth of the Northern Mariana Islands":{"estab":9,"emp":39,"pay":16103,"estab22":8},"Puerto Rico":{"estab":194,"emp":1919,"pay":23216,"estab22":181},"United States Virgin Islands":{"estab":23,"emp":115,"pay":37304,"estab22":24}},"Plumbing & HVAC":{"Alabama":{"estab":1647,"emp":17066,"pay":62186,"estab22":1579},"Alaska":{"estab":264,"emp":1939,"pay":85454,"estab22":264},"Wyoming":{"estab":315,"emp":2479,"pay":61269,"estab22":324},"American Samoa":{"estab":7,"emp":28,"pay":19107,"estab22":6},"Commonwealth of the Northern Mariana Islands":{"estab":11,"emp":33,"pay":21576,"estab22":10},"Arizona":{"estab":2567,"emp":32158,"pay":70941,"estab22":2484},"Tennessee":{"estab":1899,"emp":25248,"pay":66028,"estab22":1817},"Texas":{"estab":8966,"emp":105623,"pay":69843,"estab22":8704},"Guam":{"estab":44,"emp":391,"pay":29818,"estab22":44},"Puerto Rico":{"estab":316,"emp":2702,"pay":33758,"estab22":296},"District of Columbia":{"estab":37,"emp":1772,"pay":75030,"estab22":35},"Kansas":{"estab":1028,"emp":11412,"pay":70020,"estab22":1011},"Nevada":{"estab":909,"emp":17166,"pay":78163,"estab22":863},"New Jersey":{"estab":3454,"emp":30302,"pay":78801,"estab22":3500},"Ohio":{"estab":2970,"emp":37781,"pay":71083,"estab22":2982},"Pennsylvania":{"estab":4154,"emp":44585,"pay":75469,"estab22":4136},"South Carolina":{"estab":1685,"emp":18417,"pay":63740,"estab22":1694},"Utah":{"estab":1443,"emp":15616,"pay":67958,"estab22":1407},"Wisconsin":{"estab":1944,"emp":23507,"pay":78674,"estab22":1954},"United States Virgin Islands":{"estab":22,"emp":201,"pay":45771,"estab22":20},"Arkansas":{"estab":1145,"emp":10835,"pay":60463,"estab22":1091},"California":{"estab":11686,"emp":126947,"pay":85543,"estab22":11334},"Colorado":{"estab":2620,"emp":24178,"pay":71914,"estab22":2577},"Connecticut":{"estab":1318,"emp":10964,"pay":82312,"estab22":1282},"Delaware":{"estab":344,"emp":4719,"pay":71640,"estab22":335},"Florida":{"estab":9353,"emp":94859,"pay":60792,"estab22":9071},"Georgia":{"estab":3101,"emp":33250,"pay":68562,"estab22":3048},"Hawaii":{"estab":403,"emp":3944,"pay":84947,"estab22":401},"Idaho":{"estab":904,"emp":9912,"pay":63100,"estab22":871},"Illinois":{"estab":4070,"emp":41112,"pay":84926,"estab22":4156},"Indiana":{"estab":2008,"emp":26484,"pay":76427,"estab22":1993},"Iowa":{"estab":1108,"emp":14647,"pay":71742,"estab22":1109},"Kentucky":{"estab":1379,"emp":15837,"pay":64364,"estab22":1362},"Louisiana":{"estab":1623,"emp":14032,"pay":62512,"estab22":1576},"Maine":{"estab":781,"emp":4783,"pay":66252,"estab22":751},"Maryland":{"estab":1986,"emp":29326,"pay":77068,"estab22":2048},"Massachusetts":{"estab":3069,"emp":29674,"pay":91449,"estab22":3093},"Michigan":{"estab":2661,"emp":30546,"pay":75894,"estab22":2656},"Minnesota":{"estab":1816,"emp":21283,"pay":84396,"estab22":1822},"Mississippi":{"estab":709,"emp":6851,"pay":60964,"estab22":703},"Missouri":{"estab":1915,"emp":23628,"pay":75349,"estab22":1913},"Montana":{"estab":712,"emp":4448,"pay":66827,"estab22":710},"Nebraska":{"estab":837,"emp":9947,"pay":71034,"estab22":822},"New Hampshire":{"estab":776,"emp":5608,"pay":77932,"estab22":759},"New Mexico":{"estab":691,"emp":6612,"pay":59905,"estab22":670},"New York":{"estab":7061,"emp":65999,"pay":79163,"estab22":7089},"North Carolina":{"estab":3973,"emp":45037,"pay":61905,"estab22":3862},"North Dakota":{"estab":336,"emp":3368,"pay":71104,"estab22":331},"Oklahoma":{"estab":1592,"emp":13349,"pay":56154,"estab22":1557},"Oregon":{"estab":1337,"emp":15676,"pay":85283,"estab22":1324},"Rhode Island":{"estab":494,"emp":4410,"pay":76137,"estab22":496},"South Dakota":{"estab":401,"emp":4356,"pay":61955,"estab22":383},"Vermont":{"estab":303,"emp":2390,"pay":67833,"estab22":300},"Virginia":{"estab":2765,"emp":34582,"pay":68796,"estab22":2764},"Washington":{"estab":2242,"emp":33116,"pay":89508,"estab22":2199},"West Virginia":{"estab":406,"emp":2981,"pay":55494,"estab22":389}},"Electrical":{"Alabama":{"estab":1013,"emp":12467,"pay":59734,"estab22":972},"Alaska":{"estab":244,"emp":1986,"pay":89762,"estab22":240},"Arizona":{"estab":1718,"emp":28859,"pay":72559,"estab22":1639},"Arkansas":{"estab":757,"emp":8832,"pay":60821,"estab22":742},"District of Columbia":{"estab":22,"emp":877,"pay":94372,"estab22":23},"Mississippi":{"estab":478,"emp":5161,"pay":62222,"estab22":471},"Nebraska":{"estab":668,"emp":8766,"pay":64794,"estab22":655},"Commonwealth of the Northern Mariana Islands":{"estab":9,"emp":46,"pay":31065,"estab22":8},"United States Virgin Islands":{"estab":25,"emp":267,"pay":82034,"estab22":21},"Connecticut":{"estab":1204,"emp":10185,"pay":79193,"estab22":1196},"Delaware":{"estab":283,"emp":3437,"pay":76778,"estab22":282},"Florida":{"estab":6492,"emp":70151,"pay":61052,"estab22":6292},"Illinois":{"estab":2689,"emp":32466,"pay":92462,"estab22":2715},"Indiana":{"estab":1323,"emp":18742,"pay":72728,"estab22":1327},"Kansas":{"estab":681,"emp":9135,"pay":70667,"estab22":661},"Kentucky":{"estab":898,"emp":10721,"pay":69136,"estab22":905},"Maine":{"estab":662,"emp":3912,"pay":63403,"estab22":629},"Maryland":{"estab":1444,"emp":25288,"pay":79644,"estab22":1469},"Massachusetts":{"estab":2640,"emp":26784,"pay":91566,"estab22":2592},"Minnesota":{"estab":1534,"emp":17317,"pay":88597,"estab22":1563},"Missouri":{"estab":1282,"emp":18264,"pay":79151,"estab22":1244},"Montana":{"estab":549,"emp":3874,"pay":69055,"estab22":536},"Nevada":{"estab":710,"emp":13039,"pay":77601,"estab22":714},"New Hampshire":{"estab":682,"emp":4473,"pay":73469,"estab22":660},"New Jersey":{"estab":2641,"emp":25291,"pay":82239,"estab22":2670},"New Mexico":{"estab":604,"emp":6729,"pay":71051,"estab22":591},"North Carolina":{"estab":3089,"emp":31006,"pay":62807,"estab22":2950},"Ohio":{"estab":1978,"emp":30197,"pay":76140,"estab22":1954},"Oregon":{"estab":988,"emp":15655,"pay":92777,"estab22":996},"Rhode Island":{"estab":383,"emp":2602,"pay":70924,"estab22":377},"South Dakota":{"estab":341,"emp":2931,"pay":64825,"estab22":330},"Tennessee":{"estab":1315,"emp":19199,"pay":69716,"estab22":1251},"Texas":{"estab":6124,"emp":99988,"pay":72970,"estab22":5911},"Utah":{"estab":1136,"emp":17748,"pay":66406,"estab22":1085},"Vermont":{"estab":324,"emp":2025,"pay":63066,"estab22":316},"Washington":{"estab":2142,"emp":26650,"pay":91152,"estab22":2136},"West Virginia":{"estab":281,"emp":2975,"pay":70148,"estab22":277},"Wisconsin":{"estab":1459,"emp":17594,"pay":77543,"estab22":1439},"Wyoming":{"estab":305,"emp":2182,"pay":73496,"estab22":295},"American Samoa":{"estab":4,"emp":24,"pay":22750,"estab22":3},"Guam":{"estab":39,"emp":718,"pay":32728,"estab22":37},"Puerto Rico":{"estab":435,"emp":8655,"pay":45512,"estab22":361},"Idaho":{"estab":750,"emp":6323,"pay":65290,"estab22":728},"South Carolina":{"estab":1015,"emp":9613,"pay":59499,"estab22":1023},"Virginia":{"estab":1826,"emp":26685,"pay":77676,"estab22":1799},"California":{"estab":10162,"emp":120017,"pay":88867,"estab22":9913},"Colorado":{"estab":2231,"emp":23045,"pay":70805,"estab22":2169},"Georgia":{"estab":2491,"emp":32920,"pay":70241,"estab22":2444},"Hawaii":{"estab":363,"emp":4182,"pay":84517,"estab22":367},"Iowa":{"estab":902,"emp":11755,"pay":71473,"estab22":883},"Louisiana":{"estab":1046,"emp":18512,"pay":67055,"estab22":1022},"Michigan":{"estab":1960,"emp":25227,"pay":79922,"estab22":1911},"New York":{"estab":5232,"emp":54886,"pay":80429,"estab22":5260},"North Dakota":{"estab":371,"emp":4121,"pay":93546,"estab22":365},"Oklahoma":{"estab":1160,"emp":10609,"pay":61644,"estab22":1111},"Pennsylvania":{"estab":2750,"emp":30580,"pay":82664,"estab22":2742}},"Janitorial & cleaning":{"Alabama":{"estab":726,"emp":11791,"pay":23604,"estab22":733},"Alaska":{"estab":257,"emp":4797,"pay":43343,"estab22":250},"Arizona":{"estab":1312,"emp":20941,"pay":30285,"estab22":1254},"Colorado":{"estab":1571,"emp":22606,"pay":30269,"estab22":1595},"Missouri":{"estab":1194,"emp":23120,"pay":25504,"estab22":1211},"Texas":{"estab":3858,"emp":82256,"pay":30662,"estab22":3883},"American Samoa":{"estab":4,"emp":45,"pay":8400,"estab22":3},"Oklahoma":{"estab":606,"emp":8042,"pay":27808,"estab22":601},"Tennessee":{"estab":1182,"emp":35239,"pay":30284,"estab22":1162},"Puerto Rico":{"estab":189,"emp":19204,"pay":14146,"estab22":183},"Commonwealth of the Northern Mariana Islands":{"estab":11,"emp":95,"pay":19053,"estab22":11},"United States Virgin Islands":{"estab":21,"emp":212,"pay":20934,"estab22":19},"Arkansas":{"estab":471,"emp":13290,"pay":21840,"estab22":466},"California":{"estab":6956,"emp":116330,"pay":36126,"estab22":6727},"Connecticut":{"estab":663,"emp":16179,"pay":26088,"estab22":678},"Delaware":{"estab":279,"emp":3437,"pay":25310,"estab22":281},"District of Columbia":{"estab":115,"emp":5139,"pay":30004,"estab22":120},"Florida":{"estab":6675,"emp":65978,"pay":26680,"estab22":6549},"Georgia":{"estab":2013,"emp":44458,"pay":29109,"estab22":2123},"Hawaii":{"estab":365,"emp":5445,"pay":26276,"estab22":362},"Idaho":{"estab":659,"emp":5563,"pay":25047,"estab22":635},"Illinois":{"estab":2520,"emp":50936,"pay":32355,"estab22":2555},"Indiana":{"estab":1217,"emp":17830,"pay":26223,"estab22":1239},"Iowa":{"estab":647,"emp":10296,"pay":26426,"estab22":643},"Kansas":{"estab":642,"emp":8767,"pay":25891,"estab22":662},"Kentucky":{"estab":659,"emp":11327,"pay":25558,"estab22":643},"Louisiana":{"estab":655,"emp":11074,"pay":23373,"estab22":658},"Maine":{"estab":426,"emp":3839,"pay":27113,"estab22":400},"Maryland":{"estab":1436,"emp":31862,"pay":29477,"estab22":1451},"Massachusetts":{"estab":1757,"emp":25295,"pay":32432,"estab22":1723},"Michigan":{"estab":1712,"emp":29797,"pay":29172,"estab22":1696},"Minnesota":{"estab":1391,"emp":16329,"pay":30719,"estab22":1375},"Mississippi":{"estab":382,"emp":5647,"pay":20979,"estab22":358},"Montana":{"estab":509,"emp":3729,"pay":26518,"estab22":484},"Nebraska":{"estab":519,"emp":6230,"pay":27230,"estab22":510},"Nevada":{"estab":803,"emp":9842,"pay":27854,"estab22":803},"New Hampshire":{"estab":373,"emp":2928,"pay":29469,"estab22":404},"New Jersey":{"estab":2068,"emp":34413,"pay":30317,"estab22":2039},"New Mexico":{"estab":312,"emp":3875,"pay":23555,"estab22":322},"New York":{"estab":3762,"emp":76457,"pay":39426,"estab22":3722},"North Carolina":{"estab":2277,"emp":31655,"pay":26355,"estab22":2263},"North Dakota":{"estab":250,"emp":2777,"pay":28509,"estab22":249},"Ohio":{"estab":1960,"emp":35142,"pay":26102,"estab22":1975},"Oregon":{"estab":1248,"emp":10897,"pay":30549,"estab22":1245},"Pennsylvania":{"estab":2456,"emp":41054,"pay":28782,"estab22":2483},"Rhode Island":{"estab":286,"emp":3845,"pay":30783,"estab22":285},"South Carolina":{"estab":1094,"emp":20026,"pay":24330,"estab22":1104},"South Dakota":{"estab":270,"emp":2556,"pay":20983,"estab22":257},"Utah":{"estab":1032,"emp":10912,"pay":30591,"estab22":985},"Vermont":{"estab":214,"emp":3014,"pay":25056,"estab22":208},"Virginia":{"estab":2136,"emp":38660,"pay":27115,"estab22":2174},"Washington":{"estab":2166,"emp":18746,"pay":36308,"estab22":2081},"West Virginia":{"estab":194,"emp":2892,"pay":22862,"estab22":188},"Wisconsin":{"estab":1267,"emp":19387,"pay":25608,"estab22":1250},"Wyoming":{"estab":257,"emp":1546,"pay":28018,"estab22":231},"Guam":{"estab":30,"emp":1127,"pay":21353,"estab22":29}},"Painting":{"Alabama":{"estab":287,"emp":1518,"pay":52655,"estab22":278},"Alaska":{"estab":108,"emp":301,"pay":64096,"estab22":114},"Arizona":{"estab":691,"emp":5183,"pay":53845,"estab22":669},"Texas":{"estab":1468,"emp":23652,"pay":54933,"estab22":1417},"District of Columbia":{"estab":12,"emp":125,"pay":52000,"estab22":13},"Hawaii":{"estab":155,"emp":1463,"pay":63795,"estab22":152},"Idaho":{"estab":536,"emp":2384,"pay":43019,"estab22":531},"Iowa":{"estab":292,"emp":1678,"pay":53451,"estab22":292},"Maine":{"estab":267,"emp":840,"pay":48431,"estab22":266},"Montana":{"estab":286,"emp":1008,"pay":49010,"estab22":282},"New Mexico":{"estab":149,"emp":1356,"pay":41184,"estab22":154},"North Dakota":{"estab":102,"emp":441,"pay":46308,"estab22":109},"Rhode Island":{"estab":192,"emp":715,"pay":57217,"estab22":186},"South Carolina":{"estab":443,"emp":1657,"pay":47110,"estab22":456},"Tennessee":{"estab":406,"emp":2733,"pay":55049,"estab22":372},"Wyoming":{"estab":94,"emp":474,"pay":52694,"estab22":90},"Guam":{"estab":7,"emp":163,"pay":23945,"estab22":8},"Puerto Rico":{"estab":47,"emp":406,"pay":23635,"estab22":47},"United States Virgin Islands":{"estab":4,"emp":27,"pay":44519,"estab22":5},"Kentucky":{"estab":293,"emp":1284,"pay":52010,"estab22":289},"West Virginia":{"estab":67,"emp":531,"pay":69669,"estab22":70},"Wisconsin":{"estab":710,"emp":3102,"pay":56103,"estab22":733},"Arkansas":{"estab":176,"emp":1359,"pay":41901,"estab22":169},"California":{"estab":4880,"emp":33206,"pay":57935,"estab22":4864},"Colorado":{"estab":1010,"emp":3662,"pay":57550,"estab22":1051},"Connecticut":{"estab":418,"emp":1562,"pay":61661,"estab22":430},"Delaware":{"estab":116,"emp":665,"pay":57674,"estab22":118},"Florida":{"estab":4421,"emp":17838,"pay":45273,"estab22":4319},"Georgia":{"estab":941,"emp":3484,"pay":58690,"estab22":887},"Illinois":{"estab":1505,"emp":6093,"pay":66565,"estab22":1490},"Indiana":{"estab":623,"emp":3448,"pay":56350,"estab22":637},"Kansas":{"estab":369,"emp":1615,"pay":45958,"estab22":366},"Louisiana":{"estab":243,"emp":3440,"pay":47486,"estab22":247},"Maryland":{"estab":681,"emp":4119,"pay":58855,"estab22":684},"Massachusetts":{"estab":1068,"emp":4031,"pay":66566,"estab22":1082},"Michigan":{"estab":969,"emp":4268,"pay":59904,"estab22":958},"Minnesota":{"estab":783,"emp":3658,"pay":64277,"estab22":796},"Mississippi":{"estab":109,"emp":574,"pay":43420,"estab22":107},"Missouri":{"estab":621,"emp":4016,"pay":60231,"estab22":622},"Nebraska":{"estab":320,"emp":1624,"pay":47130,"estab22":299},"Nevada":{"estab":275,"emp":2136,"pay":48250,"estab22":271},"New Hampshire":{"estab":216,"emp":858,"pay":69107,"estab22":207},"New Jersey":{"estab":1046,"emp":4101,"pay":64784,"estab22":1030},"New York":{"estab":2579,"emp":10664,"pay":58359,"estab22":2582},"North Carolina":{"estab":1083,"emp":4062,"pay":50647,"estab22":1068},"Ohio":{"estab":972,"emp":4863,"pay":61505,"estab22":961},"Oklahoma":{"estab":285,"emp":1608,"pay":46180,"estab22":299},"Oregon":{"estab":1091,"emp":4836,"pay":51126,"estab22":1060},"Pennsylvania":{"estab":1168,"emp":6221,"pay":60554,"estab22":1169},"South Dakota":{"estab":128,"emp":535,"pay":45336,"estab22":124},"Utah":{"estab":645,"emp":3404,"pay":46074,"estab22":645},"Vermont":{"estab":155,"emp":525,"pay":50910,"estab22":159},"Virginia":{"estab":1017,"emp":6137,"pay":46289,"estab22":1010},"Washington":{"estab":1809,"emp":9144,"pay":55912,"estab22":1779}},"General auto repair":{"Alabama":{"estab":941,"emp":4469,"pay":48765,"estab22":949},"Alaska":{"estab":212,"emp":1122,"pay":62831,"estab22":218},"United States Virgin Islands":{"estab":10,"emp":34,"pay":37735,"estab22":9},"Arizona":{"estab":1680,"emp":9679,"pay":58024,"estab22":1651},"Missouri":{"estab":1712,"emp":8842,"pay":50018,"estab22":1726},"Texas":{"estab":6340,"emp":34162,"pay":55345,"estab22":6152},"American Samoa":{"estab":4,"emp":27,"pay":7963,"estab22":4},"New Mexico":{"estab":468,"emp":2187,"pay":48092,"estab22":471},"South Carolina":{"estab":1070,"emp":5484,"pay":49166,"estab22":1053},"Puerto Rico":{"estab":388,"emp":1180,"pay":23986,"estab22":371},"Arkansas":{"estab":606,"emp":2677,"pay":44206,"estab22":578},"California":{"estab":9799,"emp":46943,"pay":59318,"estab22":9705},"Colorado":{"estab":1593,"emp":8698,"pay":61221,"estab22":1565},"Connecticut":{"estab":908,"emp":4455,"pay":54992,"estab22":920},"Delaware":{"estab":238,"emp":1215,"pay":57769,"estab22":234},"District of Columbia":{"estab":31,"emp":160,"pay":58100,"estab22":34},"Florida":{"estab":5203,"emp":21622,"pay":50485,"estab22":5092},"Georgia":{"estab":2265,"emp":11500,"pay":55699,"estab22":2176},"Hawaii":{"estab":227,"emp":989,"pay":51637,"estab22":224},"Idaho":{"estab":559,"emp":2491,"pay":50077,"estab22":541},"Illinois":{"estab":3891,"emp":18358,"pay":55988,"estab22":3923},"Indiana":{"estab":1887,"emp":10088,"pay":50779,"estab22":1884},"Iowa":{"estab":1085,"emp":4986,"pay":48359,"estab22":1093},"Kansas":{"estab":823,"emp":3563,"pay":48084,"estab22":813},"Kentucky":{"estab":906,"emp":4048,"pay":48433,"estab22":876},"Louisiana":{"estab":785,"emp":3358,"pay":47942,"estab22":778},"Maine":{"estab":614,"emp":2262,"pay":46708,"estab22":616},"Maryland":{"estab":1631,"emp":8625,"pay":55487,"estab22":1641},"Massachusetts":{"estab":1806,"emp":7771,"pay":56004,"estab22":1827},"Michigan":{"estab":2549,"emp":13117,"pay":49588,"estab22":2525},"Minnesota":{"estab":1730,"emp":8791,"pay":56869,"estab22":1764},"Mississippi":{"estab":532,"emp":2288,"pay":45904,"estab22":512},"Montana":{"estab":486,"emp":1971,"pay":48660,"estab22":490},"Nebraska":{"estab":716,"emp":3368,"pay":52099,"estab22":713},"Nevada":{"estab":707,"emp":3761,"pay":62520,"estab22":690},"New Hampshire":{"estab":657,"emp":2911,"pay":56861,"estab22":630},"New Jersey":{"estab":2502,"emp":9777,"pay":52304,"estab22":2470},"New York":{"estab":5298,"emp":20794,"pay":47546,"estab22":5346},"North Carolina":{"estab":2793,"emp":12861,"pay":48517,"estab22":2763},"North Dakota":{"estab":295,"emp":1326,"pay":57060,"estab22":291},"Ohio":{"estab":2921,"emp":16374,"pay":48783,"estab22":2916},"Oklahoma":{"estab":885,"emp":4191,"pay":46062,"estab22":866},"Oregon":{"estab":1127,"emp":5763,"pay":50043,"estab22":1107},"Pennsylvania":{"estab":4533,"emp":18051,"pay":47192,"estab22":4527},"Rhode Island":{"estab":330,"emp":1316,"pay":51437,"estab22":334},"South Dakota":{"estab":396,"emp":1667,"pay":49182,"estab22":379},"Tennessee":{"estab":1332,"emp":6427,"pay":49052,"estab22":1330},"Utah":{"estab":866,"emp":4653,"pay":52691,"estab22":816},"Vermont":{"estab":335,"emp":1228,"pay":49608,"estab22":331},"Virginia":{"estab":2297,"emp":12273,"pay":53022,"estab22":2269},"Washington":{"estab":1734,"emp":8930,"pay":62532,"estab22":1743},"West Virginia":{"estab":459,"emp":1846,"pay":39828,"estab22":453},"Wisconsin":{"estab":1871,"emp":8948,"pay":52756,"estab22":1868},"Wyoming":{"estab":228,"emp":1003,"pay":52180,"estab22":228},"Guam":{"estab":19,"emp":131,"pay":31443,"estab22":15},"Commonwealth of the Northern Mariana Islands":{"estab":11,"emp":51,"pay":14059,"estab22":12}},"Hair salons":{"Alabama":{"estab":740,"emp":3559,"pay":31754,"estab22":759},"Alaska":{"estab":143,"emp":542,"pay":34046,"estab22":132},"Arizona":{"estab":1711,"emp":8312,"pay":32073,"estab22":1577},"Arkansas":{"estab":453,"emp":1756,"pay":28302,"estab22":419},"California":{"estab":8733,"emp":33898,"pay":32253,"estab22":8400},"Colorado":{"estab":2029,"emp":8042,"pay":36241,"estab22":1959},"Connecticut":{"estab":1049,"emp":5521,"pay":32933,"estab22":1072},"Delaware":{"estab":277,"emp":1830,"pay":32307,"estab22":284},"District of Columbia":{"estab":154,"emp":1050,"pay":46914,"estab22":158},"Florida":{"estab":7534,"emp":28246,"pay":30808,"estab22":7315},"Georgia":{"estab":2563,"emp":10692,"pay":32624,"estab22":2627},"Hawaii":{"estab":335,"emp":1466,"pay":33256,"estab22":322},"Idaho":{"estab":403,"emp":1834,"pay":30695,"estab22":376},"Illinois":{"estab":3346,"emp":16713,"pay":32413,"estab22":3325},"Indiana":{"estab":1438,"emp":7391,"pay":29745,"estab22":1489},"Iowa":{"estab":796,"emp":3250,"pay":32938,"estab22":808},"Kansas":{"estab":654,"emp":3416,"pay":30917,"estab22":632},"Kentucky":{"estab":680,"emp":3180,"pay":30213,"estab22":671},"Louisiana":{"estab":699,"emp":2819,"pay":30811,"estab22":674},"Maine":{"estab":293,"emp":1197,"pay":38640,"estab22":285},"Maryland":{"estab":1481,"emp":8613,"pay":32997,"estab22":1466},"Massachusetts":{"estab":2569,"emp":13453,"pay":34428,"estab22":2530},"Michigan":{"estab":2170,"emp":11149,"pay":28689,"estab22":2177},"Minnesota":{"estab":1521,"emp":8380,"pay":32951,"estab22":1516},"Mississippi":{"estab":302,"emp":1266,"pay":29754,"estab22":306},"Missouri":{"estab":1236,"emp":6505,"pay":30947,"estab22":1236},"Montana":{"estab":224,"emp":768,"pay":31535,"estab22":214},"Nebraska":{"estab":596,"emp":2350,"pay":31269,"estab22":614},"Nevada":{"estab":656,"emp":2883,"pay":29362,"estab22":634},"New Hampshire":{"estab":403,"emp":2156,"pay":35319,"estab22":404},"New Jersey":{"estab":3727,"emp":21226,"pay":28151,"estab22":3670},"New Mexico":{"estab":362,"emp":1307,"pay":29671,"estab22":356},"New York":{"estab":7124,"emp":28001,"pay":30377,"estab22":7074},"North Carolina":{"estab":2226,"emp":9747,"pay":34244,"estab22":2210},"North Dakota":{"estab":240,"emp":1022,"pay":32750,"estab22":239},"Ohio":{"estab":2718,"emp":16854,"pay":28476,"estab22":2723},"Oklahoma":{"estab":675,"emp":2799,"pay":28731,"estab22":653},"Oregon":{"estab":800,"emp":3225,"pay":31873,"estab22":789},"Pennsylvania":{"estab":4846,"emp":25539,"pay":28477,"estab22":4823},"Rhode Island":{"estab":387,"emp":1320,"pay":30849,"estab22":392},"South Carolina":{"estab":1052,"emp":4272,"pay":34816,"estab22":1037},"South Dakota":{"estab":160,"emp":790,"pay":32892,"estab22":164},"Tennessee":{"estab":1062,"emp":6806,"pay":34202,"estab22":1054},"Texas":{"estab":5740,"emp":29688,"pay":33591,"estab22":5608},"Utah":{"estab":959,"emp":4299,"pay":24906,"estab22":916},"Vermont":{"estab":144,"emp":591,"pay":36294,"estab22":143},"Virginia":{"estab":2602,"emp":12211,"pay":35171,"estab22":2583},"Washington":{"estab":2168,"emp":9074,"pay":40147,"estab22":2120},"West Virginia":{"estab":277,"emp":1357,"pay":26763,"estab22":271},"Wisconsin":{"estab":1592,"emp":8345,"pay":30360,"estab22":1625},"Wyoming":{"estab":127,"emp":354,"pay":29531,"estab22":133},"American Samoa":{"estab":4,"emp":22,"pay":12136,"estab22":null},"Guam":{"estab":27,"emp":84,"pay":16071,"estab22":24},"Commonwealth of the Northern Mariana Islands":{"estab":25,"emp":54,"pay":11926,"estab22":22},"Puerto Rico":{"estab":328,"emp":1250,"pay":22293,"estab22":306},"United States Virgin Islands":{"estab":8,"emp":21,"pay":27333,"estab22":11}},"Roofing":{"Alabama":{"estab":305,"emp":1955,"pay":66319,"estab22":280},"Alaska":{"estab":69,"emp":448,"pay":113210,"estab22":67},"Arizona":{"estab":542,"emp":7318,"pay":61506,"estab22":495},"Texas":{"estab":2442,"emp":16007,"pay":73222,"estab22":2347},"Guam":{"estab":6,"emp":61,"pay":23721,"estab22":6},"Puerto Rico":{"estab":105,"emp":997,"pay":27053,"estab22":98},"Arkansas":{"estab":236,"emp":1975,"pay":63494,"estab22":207},"California":{"estab":2926,"emp":23903,"pay":72025,"estab22":2795},"Colorado":{"estab":920,"emp":5576,"pay":76166,"estab22":878},"Connecticut":{"estab":176,"emp":1349,"pay":81494,"estab22":179},"Delaware":{"estab":67,"emp":860,"pay":77802,"estab22":66},"District of Columbia":{"estab":6,"emp":106,"pay":75783,"estab22":7},"Florida":{"estab":2215,"emp":30080,"pay":54663,"estab22":2027},"Georgia":{"estab":806,"emp":4688,"pay":76305,"estab22":746},"Hawaii":{"estab":95,"emp":1090,"pay":61842,"estab22":96},"Idaho":{"estab":291,"emp":1640,"pay":60948,"estab22":299},"Illinois":{"estab":1026,"emp":6354,"pay":91086,"estab22":1012},"Indiana":{"estab":557,"emp":5331,"pay":69358,"estab22":512},"Iowa":{"estab":289,"emp":1925,"pay":72508,"estab22":275},"Kansas":{"estab":290,"emp":2303,"pay":69120,"estab22":293},"Kentucky":{"estab":255,"emp":2033,"pay":66180,"estab22":226},"Louisiana":{"estab":267,"emp":1724,"pay":62036,"estab22":278},"Maine":{"estab":110,"emp":778,"pay":66189,"estab22":114},"Maryland":{"estab":341,"emp":4027,"pay":74125,"estab22":355},"Massachusetts":{"estab":433,"emp":3259,"pay":93422,"estab22":441},"Michigan":{"estab":509,"emp":5059,"pay":84198,"estab22":474},"Minnesota":{"estab":530,"emp":3821,"pay":100458,"estab22":497},"Mississippi":{"estab":115,"emp":1046,"pay":60660,"estab22":108},"Missouri":{"estab":503,"emp":4336,"pay":73237,"estab22":485},"Montana":{"estab":152,"emp":619,"pay":59800,"estab22":152},"Nebraska":{"estab":267,"emp":1718,"pay":65816,"estab22":262},"Nevada":{"estab":121,"emp":2374,"pay":66056,"estab22":112},"New Hampshire":{"estab":75,"emp":567,"pay":95344,"estab22":74},"New Jersey":{"estab":374,"emp":3092,"pay":78552,"estab22":393},"New Mexico":{"estab":204,"emp":1629,"pay":53580,"estab22":202},"New York":{"estab":838,"emp":6069,"pay":79842,"estab22":830},"North Carolina":{"estab":816,"emp":6139,"pay":69718,"estab22":784},"North Dakota":{"estab":69,"emp":419,"pay":78754,"estab22":64},"Ohio":{"estab":908,"emp":7454,"pay":76153,"estab22":866},"Oklahoma":{"estab":409,"emp":2252,"pay":63298,"estab22":400},"Oregon":{"estab":515,"emp":4819,"pay":60973,"estab22":515},"Pennsylvania":{"estab":876,"emp":9729,"pay":78260,"estab22":855},"Rhode Island":{"estab":79,"emp":353,"pay":71711,"estab22":71},"South Carolina":{"estab":300,"emp":2287,"pay":65051,"estab22":283},"South Dakota":{"estab":105,"emp":519,"pay":69584,"estab22":97},"Tennessee":{"estab":423,"emp":4382,"pay":83203,"estab22":392},"Utah":{"estab":354,"emp":3304,"pay":57224,"estab22":329},"Vermont":{"estab":84,"emp":324,"pay":60296,"estab22":83},"Virginia":{"estab":556,"emp":4369,"pay":64585,"estab22":569},"Washington":{"estab":990,"emp":8985,"pay":68361,"estab22":973},"West Virginia":{"estab":98,"emp":733,"pay":56714,"estab22":92},"Wisconsin":{"estab":499,"emp":3753,"pay":73373,"estab22":489},"Wyoming":{"estab":86,"emp":362,"pay":67370,"estab22":86}},"Masonry":{"Alabama":{"estab":129,"emp":1753,"pay":60654,"estab22":135},"Alaska":{"estab":22,"emp":33,"pay":87121,"estab22":20},"Delaware":{"estab":63,"emp":473,"pay":62461,"estab22":65},"Arizona":{"estab":341,"emp":4988,"pay":54546,"estab22":329},"Maine":{"estab":144,"emp":566,"pay":56945,"estab22":137},"Oklahoma":{"estab":149,"emp":931,"pay":52754,"estab22":151},"Texas":{"estab":883,"emp":12302,"pay":57001,"estab22":882},"Puerto Rico":{"estab":11,"emp":192,"pay":21661,"estab22":11},"United States Virgin Islands":{"estab":5,"emp":30,"pay":48100,"estab22":6},"Arkansas":{"estab":107,"emp":814,"pay":49802,"estab22":104},"California":{"estab":1300,"emp":14192,"pay":58704,"estab22":1322},"Colorado":{"estab":422,"emp":3323,"pay":63022,"estab22":433},"Connecticut":{"estab":289,"emp":1277,"pay":80802,"estab22":292},"District of Columbia":{"estab":7,"emp":108,"pay":61185,"estab22":7},"Florida":{"estab":1405,"emp":9997,"pay":45041,"estab22":1410},"Georgia":{"estab":372,"emp":1835,"pay":63852,"estab22":381},"Hawaii":{"estab":57,"emp":402,"pay":60649,"estab22":57},"Idaho":{"estab":228,"emp":1061,"pay":46224,"estab22":224},"Illinois":{"estab":854,"emp":4205,"pay":88888,"estab22":879},"Indiana":{"estab":380,"emp":2691,"pay":57941,"estab22":386},"Iowa":{"estab":178,"emp":1214,"pay":66185,"estab22":181},"Kansas":{"estab":191,"emp":1501,"pay":51328,"estab22":191},"Kentucky":{"estab":199,"emp":1348,"pay":48833,"estab22":204},"Louisiana":{"estab":97,"emp":1044,"pay":61920,"estab22":100},"Maryland":{"estab":344,"emp":4645,"pay":62666,"estab22":354},"Massachusetts":{"estab":629,"emp":3473,"pay":89623,"estab22":625},"Michigan":{"estab":562,"emp":3819,"pay":73198,"estab22":566},"Minnesota":{"estab":498,"emp":2550,"pay":91631,"estab22":514},"Mississippi":{"estab":52,"emp":223,"pay":33354,"estab22":56},"Missouri":{"estab":395,"emp":3402,"pay":58012,"estab22":394},"Montana":{"estab":116,"emp":561,"pay":59237,"estab22":114},"Nebraska":{"estab":136,"emp":794,"pay":61569,"estab22":132},"Nevada":{"estab":126,"emp":4086,"pay":48922,"estab22":129},"New Hampshire":{"estab":99,"emp":541,"pay":62662,"estab22":99},"New Jersey":{"estab":712,"emp":4058,"pay":57314,"estab22":717},"New Mexico":{"estab":85,"emp":944,"pay":39451,"estab22":86},"New York":{"estab":1535,"emp":10064,"pay":76550,"estab22":1541},"North Carolina":{"estab":655,"emp":4757,"pay":53717,"estab22":649},"North Dakota":{"estab":43,"emp":201,"pay":54114,"estab22":45},"Ohio":{"estab":684,"emp":3919,"pay":67104,"estab22":708},"Oregon":{"estab":242,"emp":1424,"pay":58570,"estab22":252},"Pennsylvania":{"estab":1053,"emp":6451,"pay":64737,"estab22":1060},"Rhode Island":{"estab":113,"emp":492,"pay":73024,"estab22":107},"South Carolina":{"estab":203,"emp":1117,"pay":51063,"estab22":215},"South Dakota":{"estab":63,"emp":435,"pay":64821,"estab22":64},"Tennessee":{"estab":228,"emp":2825,"pay":58070,"estab22":231},"Utah":{"estab":348,"emp":3246,"pay":49625,"estab22":347},"Vermont":{"estab":88,"emp":267,"pay":57517,"estab22":93},"Virginia":{"estab":557,"emp":4409,"pay":54639,"estab22":594},"Washington":{"estab":347,"emp":2196,"pay":75884,"estab22":364},"West Virginia":{"estab":75,"emp":451,"pay":36596,"estab22":77},"Wisconsin":{"estab":399,"emp":2168,"pay":68837,"estab22":402},"Wyoming":{"estab":54,"emp":268,"pay":56601,"estab22":56}}}}</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const usd=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const pct=n=>isFinite(n)?Math.round(n*100)+'%':'n/a';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const COLS=['date','customer','customer_type','service','status','quote_amount','revenue','labor_hours','materials_cost','paid'];
+const CBP=JSON.parse($('cbp').textContent);
+let rows=[],isSample=true;
+const SAMP={land:{id:'sample-land',txt:'Sample data: a made-up landscaping company with 12 months of jobs. It is not a real business.',trade:'Landscaping',rate:32},hard:{id:'sample-hard',txt:'Sample data: a made-up hardscape and masonry company with 12 months of jobs. It is not a real business.',trade:'Masonry',rate:38}};
+function loadSample(){const s=SAMP[$('samp').value]||SAMP.land;rows=load($(s.id).textContent);isSample=true;$('srcline').textContent=s.txt;$('rate').value=s.rate;$('trade').value=s.trade;msg('');render();market()}
+
+function parseCSV(t){
+  const out=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))out.push(r);r=[]}
+    else f+=c}
+  r.push(f);if(r.some(x=>x.trim()))out.push(r);
+  return out;
+}
+function load(text){
+  const a=parseCSV(text.trim());if(a.length<2)throw new Error('No data rows found.');
+  const h=a[0].map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));
+  const miss=COLS.filter(c=>!h.includes(c));if(miss.length)throw new Error('Missing columns: '+miss.join(', '));
+  const num=v=>{const n=parseFloat(String(v).replace(/[$,]/g,''));return isFinite(n)?n:0};
+  return a.slice(1).map(r=>{const o={};h.forEach((k,i)=>o[k]=(r[i]??'').trim());
+    const [y,m,d]=o.date.split('-').map(Number);
+    return {d:new Date(y,(m||1)-1,d||1),cust:o.customer||'(blank)',type:o.customer_type,svc:o.service||'(blank)',st:(o.status||'').toLowerCase(),q:num(o.quote_amount),rev:num(o.revenue),h:num(o.labor_hours),mat:num(o.materials_cost),paid:/^y/i.test(o.paid)}
+  }).filter(o=>!isNaN(o.d));
+}
+function render(){
+  const rate=Math.max(0,parseFloat($('rate').value)||0);
+  const won=rows.filter(r=>r.st=='won'),decided=rows.filter(r=>r.st=='won'||r.st=='lost');
+  const gp=r=>r.rev-r.h*rate-r.mat;
+  const rev=won.reduce((s,r)=>s+r.rev,0),prof=won.reduce((s,r)=>s+gp(r),0);
+  const unpaid=won.filter(r=>!r.paid).sort((a,b)=>a.d-b.d);
+  const owed=unpaid.reduce((s,r)=>s+r.rev,0);
+  const last=rows.reduce((m,r)=>r.d>m?r.d:m,new Date(0));
+  const days=r=>Math.round((last-r.d)/864e5);
+  const old=unpaid.filter(r=>days(r)>60);
+  const openQ=rows.filter(r=>r.st.startsWith('open'));
+  const winRate=won.length/decided.length;
+  const K=[
+    [usd(rev),'Revenue from '+won.length+' won jobs'],
+    [usd(prof),'Gross profit, '+pct(prof/rev)+' margin'],
+    [pct(winRate),'Quotes won ('+won.length+' of '+decided.length+')'+(openQ.length?', '+openQ.length+' still open':'')],
+    [usd(owed),unpaid.length+' unpaid invoices'+(old.length?', '+old.length+' over 60 days':''),old.length>0]
+  ];
+  $('kpis').innerHTML=K.map(k=>`<div class="k${k[2]?' alert':''}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  // months: use the 12 months ending at the latest date
+  const end=new Date(last.getFullYear(),last.getMonth(),1);
+  const ms=[...Array(12)].map((_,i)=>new Date(end.getFullYear(),end.getMonth()-11+i,1));
+  const agg=ms.map(m=>{const w=won.filter(r=>r.d.getFullYear()==m.getFullYear()&&r.d.getMonth()==m.getMonth());return {m,rev:w.reduce((s,r)=>s+r.rev,0),gp:w.reduce((s,r)=>s+gp(r),0)}});
+  const mx=Math.max(1,...agg.map(a=>a.rev));
+  const k=n=>n>=1000?'$'+(n/1000).toFixed(n>=10000?0:1)+'k':usd(n);
+  $('months').innerHTML=agg.map(a=>`<div class="mo" title="${esc(MON[a.m.getMonth()]+' '+a.m.getFullYear()+': revenue '+usd(a.rev)+', gross profit '+usd(a.gp))}"><em style="bottom:calc(${a.rev/mx*100}% + 2px)">${a.rev?esc(k(a.rev)):''}</em><i style="height:${Math.max(0,(a.rev-Math.max(0,a.gp)))/mx*100}%"></i><i class="gp" style="height:${Math.max(0,a.gp)/mx*100}%"></i></div>`).join('');
+  $('mlab').innerHTML=agg.map(a=>`<span>${MON[a.m.getMonth()]}</span>`).join('');
+  // services
+  const S={};won.forEach(r=>{const s=S[r.svc]??={rev:0,gp:0,h:0,c:0};s.rev+=r.rev;s.gp+=gp(r);s.h+=r.h;s.c++});
+  const sv=Object.entries(S).map(([n,s])=>({n,...s,ph:s.h?s.gp/s.h:0})).sort((a,b)=>b.ph-a.ph);
+  const pm=Math.max(1,...sv.map(s=>s.ph));
+  $('svc').innerHTML=sv.map((s,i)=>`<div class="row${i==0?' best':''}"><div class="nm"><b>${esc(s.n)}</b><span>${esc(usd(s.ph))}/hr · ${esc(pct(s.rev/rev))} of revenue</span></div><div class="bar"><i style="width:${Math.max(0,s.ph)/pm*100}%"></i></div></div>`).join('');
+  // headline finding
+  if(sv.length>1){const b=sv[0],w=sv[sv.length-1];
+    $('head').innerHTML=`<span class="hl">${esc(b.n)}</span> earns ${esc(usd(b.ph))} an hour. ${esc(w.n)} earns ${esc(usd(w.ph))}.`;}
+  // AR
+  $('arhead').textContent=unpaid.length?`${usd(owed)} in unpaid invoices to chase`:'No unpaid invoices';
+  $('ar').tBodies[0].innerHTML=unpaid.slice(0,8).map(r=>`<tr><td>${esc(r.d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}</td><td>${esc(r.cust)}</td><td>${esc(r.svc)}</td><td class="n">${esc(usd(r.rev))}</td><td class="n">${days(r)}</td></tr>`).join('');
+  $('armore').textContent=unpaid.length>8?`and ${unpaid.length-8} more`:'';
+  // top customers
+  const C={};won.forEach(r=>{const c=C[r.cust]??={n:0,rev:0};c.n++;c.rev+=r.rev});
+  $('top').tBodies[0].innerHTML=Object.entries(C).sort((a,b)=>b[1].rev-a[1].rev).slice(0,6).map(([n,c])=>`<tr><td>${esc(n)}</td><td class="n">${c.n}</td><td class="n">${esc(usd(c.rev))}</td></tr>`).join('');
+}
+function market(){
+  const t=$('trade').value,s=$('state').value,d=CBP.trades[t]?.[s];
+  if(!d){$('mkt').innerHTML='<div>No data published for this pair.</div>';return}
+  const ch=d.estab22?(d.estab-d.estab22)/d.estab22:NaN;
+  $('mkthead').textContent=`${t} in ${s}: ${d.estab.toLocaleString('en-US')} businesses with employees`;
+  $('mkt').innerHTML=[[d.estab.toLocaleString('en-US'),'Businesses (2023)'],[isFinite(ch)?(ch>=0?'+':'')+(ch*100).toFixed(1)+'%':'n/a','Change in count since 2022'],[d.emp.toLocaleString('en-US'),'Employees'],[d.pay?usd(d.pay):'n/a','Average annual pay per employee']].map(x=>`<div><b>${esc(x[0])}</b><span class="small mute">${esc(x[1])}</span></div>`).join('');
+}
+function msg(t){$('msg').textContent=t}
+function use(text,name){
+  try{const r=load(text);if(!r.length)throw new Error('No usable rows.');rows=r;isSample=false;
+    $('srcline').textContent=`Your data: ${r.length} rows from ${name}. Read in this browser only.`;msg('');render();}
+  catch(e){msg('Could not read that file. '+e.message)}
+}
+const trades=Object.keys(CBP.trades),states=Object.keys(CBP.trades[trades[0]]).sort();
+$('trade').innerHTML=trades.map(t=>`<option>${esc(t)}</option>`).join('');
+$('state').innerHTML=states.map(t=>`<option>${esc(t)}</option>`).join('');
+$('state').value='Massachusetts';
+$('trade').onchange=$('state').onchange=market;
+$('rate').oninput=render;
+$('up').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>use(t,f.name));e.target.value=''};
+$('use').onclick=()=>use($('paste').value,'pasted text');
+$('copy').onclick=()=>{navigator.clipboard?.writeText(COLS.join(',')+'\n').then(()=>msg('Template header copied.'),()=>msg('Copy blocked. The header is shown above.'))};
+$('reset').onclick=loadSample;
+$('samp').onchange=loadSample;
+loadSample();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([type=file]),select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
